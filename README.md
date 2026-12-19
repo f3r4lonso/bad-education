@@ -1,4 +1,4 @@
-# Bat Education
+# Bad Education
 
 A dark 16-bit pixel art visual novel. A sinister teacher quizzes you on hard math, physics and chemistry. Answer wrong and he hits you hard. Answer right and you humiliate him. All in-game text is in English.
 
