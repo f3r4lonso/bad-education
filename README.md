@@ -1,17 +1,30 @@
 # Bad Education
 
-A dark 16-bit pixel art visual novel. A sinister teacher quizzes you on hard math, physics and chemistry. Answer wrong and he hits you hard. Answer right and you humiliate him. All in-game text is in English.
+A dark 16-bit pixel art visual novel about Andrin, a locked classroom and an exam that never ends. Written in English and Spanish.
 
 Idea requested by a Swiss kid. Satire: the teacher is a fictional caricature in a fictional story.
 
-## Status
+## Play / Jugar
 
-Design phase. No game code yet and no art generated yet.
+Open `index.html` directly in a modern browser. Keep the folders together. No server, account or installation required.
+Use Tab and Enter, number keys 1–4, or tap the buttons. Escape pauses the game. Progress is saved in this browser when local storage is available.
 
-- `docs/design.md`: story, rules, screen sequence and the full list of art assets.
-- `docs/art/reference-prompts.md`: prompts for the reference sheets (Nano Banana 3).
-- `docs/art/reference/`: where the generated reference images will go.
+Abre `index.html` en un navegador moderno. Conserva las carpetas juntas. Usa Tab y Enter, las teclas 1–4 o los botones táctiles. Escape abre la pausa. Si el navegador permite almacenamiento local, guarda el progreso automáticamente. En pausa, abre Opciones para cambiar de idioma.
+
+## Development
+
+Node 22.13+ and npm: `npm ci`, `npx playwright install chromium`, `npm run lint`, `npm test`.
+Run `npm run export` after changing the Markdown tables. `python tools/art.py` rebuilds the scene crops with Pillow.
+The images under `docs/art/reference` are used at runtime. Do not delete them.
+
+The [art overview](docs/art/overview.jpg) shows the 26 distinct source images.
+
+- [Final script / Guion definitivo](docs/script.md): dialogue, sound captions, both endings and interface text in English and Spanish.
+- [Exam / Examen](docs/questions.md): 45 bilingual questions with answers and explanations.
+- [Design / Diseño](docs/design.md): rules, language selection, scene order and art direction.
+- `docs/art/reference-prompts.md`: original reference prompts. For current continuity, follow the design.
+- `docs/art/reference/`: source art, including alternate shots.
 
 ## Plan
 
-Built as `games/examiner/` for the arcade portal (TestGame), then published here as a standalone game.
+Standalone game with a planned integration into the TestGame arcade.

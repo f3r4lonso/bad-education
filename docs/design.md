@@ -1,161 +1,66 @@
-# The Examiner: diseño, historia y lista de arte
+# Bad Education · Dirección y reglas
 
-Estado: **borrador para aprobar**. Nada de código hasta aprobarlo.
+[Guion definitivo EN / ES](script.md) · [45 preguntas EN / ES](questions.md) · [Arte](art/overview.jpg)
 
-## Intención
+Novela visual satírica de terror en pixel art 2D para escritorio y móvil. Andrin vuelve por
+su cuaderno antes del último autobús y encuentra una advertencia escrita por él mismo.
+El profesor Rudolf Steiner es una caricatura de ficción. Los diálogos son inventados.
+Las escenas se cuentan con ilustraciones fijas, sonido y texto, sin combate en tiempo real.
 
-Un niño suizo pidió un juego donde un profesor te hace preguntas muy difíciles de matemática, física y química.
-Si fallas, él te golpea. Si aciertas, tú lo golpeas a él. Es una novela visual oscura, en 2D, pixel art de 16 bits y
-**todo el texto del juego en inglés**. La interfaz del portal sigue en español.
+## Idiomas
 
-## Objetivos y no objetivos
+Ofrecer **English** y **Español** antes del menú. Recordar la selección. Se puede cambiar
+en Opciones, incluso en pausa. Conservar el ID de la línea, los contadores, la pregunta,
+el orden y la selección de respuestas. Si se está mostrando una corrección, traducirla
+sin volver a evaluar la respuesta. Traducir subtítulos, notas, preguntas y resultados.
+Los nombres, el título BAD EDUCATION y la F de la ilustración se mantienen. En español,
+Andrin trata a Steiner de usted incluso cuando lo llama Rudolf; Steiner tutea a Andrin.
 
-- Objetivo: que se sienta como una historia corta y opresiva con un final satisfactorio.
-- Objetivo: el castigo del profesor pesa; la humillación que le devuelves hace reír.
-- Objetivo: jugable en escritorio y móvil, sin errores de consola, dentro de las convenciones del proyecto.
-- No objetivo: animaciones de combate. Los golpes son **escenas estáticas** que aparecen después de contestar.
-- No objetivo: servidor, multijugador o cuentas. Solo se guarda la puntuación con `Scores`.
-- El profesor se llama **Rudolf Steiner**, como el educador original (decisión del usuario). Es una caricatura satírica
-  de un personaje histórico fallecido, dentro de una historia de ficción.
-- Antiobjetivo: atribuirle hechos, citas o doctrinas reales, o mostrar a grupos reales de personas. Su maldad en el
-  juego es ficticia (crueldad, soberbia y desprecio en el aula), nada más.
+## Flujo
 
-## Enfoques considerados
+1. Idioma → aviso → título → menú → pasillo (01) → aula (02) → reglas (03).
+2. Inicializar cinco corazones por personaje, cero aciertos y cero fallos. Cada pregunta
+   tiene cuatro opciones. Una sola respuesta por turno, sin temporizador.
+3. Sortear la materia inicial en cada partida y rotar Matemáticas → Física → Química → Matemáticas.
+   Así las tres materias pueden aparecer en cualquiera de los niveles. Elegir sin repetir del nivel 1 en las preguntas
+   1–2, nivel 2 en 3–4 y nivel 3 en 5–9. Los IDs de materia son M, P y C en ambos idiomas.
+4. Acierto: restar un corazón a Steiner, incrementar aciertos y racha, emitir `Q.OK`
+   y reproducir `A{aciertos}`. Fallo: restar un corazón a Andrin, incrementar fallos,
+   poner la racha actual a cero, emitir `Q.NO`, reproducir `F{fallos}` y mostrar la
+   respuesta correcta con explicación. La explicación del quinto fallo precede a la derrota.
+5. Si ambos conservan vida, volver al aula. Los interludios ya están en A2, A4, F2 y F4.
+   Las viñetas son independientes de la materia. Mientras nadie haya llegado a cinco,
+   conservar los dos contadores aunque cambie la racha. Aclarar con la luz del aula que
+   termina cada viñeta; volver al retrato base antes de la siguiente pregunta.
+6. A5 → V → resultados; F5 → D → resultados. Nunca reproducir ambos finales. Entre 5 y 9
+   preguntas por partida. La derrota vuelve al inicio solo en la ficción. Al volver a jugar,
+   reiniciar contadores y preguntas; conservar idioma y preferencias.
 
-1. **Novela visual 2D con escenas estáticas (elegido).** Texto, retratos, fondos y escenas de golpe. Poco código,
-   mucho arte, historia clara.
-2. Combate 2D con sprites animados. Contradice lo que pidió el usuario (sin animación de combate) y cuesta mucho más.
-3. Aspecto PS1 en 3D. Proyecto mucho mayor; descartado por el usuario.
+Puntuación prevista: 100 puntos por acierto más bonos de vida y racha pendientes de balance.
+`Scores` para la futura integración en el salón. Juego individual sin cuentas ni multijugador.
 
-## Resumen de reglas
+## Arte y montaje
 
-- Pantalla de 320 x 180 px lógicos, escalada por números enteros (`image-rendering: pixelated`).
-- Cada pregunta tiene 4 respuestas (opción múltiple), de matemática, física o química.
-- Vida: **5 para ti y 5 para el profesor**. Fallar te quita 1; acertar le quita 1.
-- Tras cada respuesta hay una escena de golpe (3 variantes por lado, para que no se repitan seguido).
-- La partida termina cuando una de las dos barras llega a 0. Hay un final distinto para cada resultado.
-- Los golpes crecen en gravedad: el castigo número 4 y 5 es más duro que el 1.
-- Dificultad creciente: las rondas 1-2 son de nivel escolar alto, 3-4 de bachillerato, 5+ de universidad.
-- Puntuación: aciertos × 100, bono por vida restante, bono por racha. Se guarda con `Scores`.
+26 fuentes en `art/reference/`. Los nombres de plano del guion omiten la extensión.
+Conservar los originales. Preparar fondos a 320 × 180 y retratos a 96 × 96; probar una
+paleta común de 16–24 colores antes de reducir en lote. Verificar los textos en móvil.
 
-## La historia
+- Inicio: `title-screen`, menú a la derecha. Pasillo de noche `bg-corridor`, aula
+  `bg-classroom` y amanecer `end-win`. El cuaderno visible en ambos pasillos es intencional.
+- A1–A5: peluca, silla, péndulo, química, examen con F. Reservar los planos `-wide` de los
+  dos primeros para encuadres alternativos. Ampliar la F al leer la nota.
+- F1 y F2: montar las manos sobre el pupitre, libro de `props-ref` y papeles de la silla.
+  F3–F5: sombra autónoma, Steiner a contraluz y apagón. Tras F4 la lámpara vuelve a encenderse
+  al mostrar la explicación. Derrota: reutilizar el pupitre y el cuaderno con texto editable.
+- Cambiar los puños azules de peluca, silla y apagón por los de `andrin-hands`.
+  Andrin lleva sudadera blanca de tigres y vaqueros. Steiner lleva pajarita y bigote.
+  Separar seis retratos por personaje; usar `steiner-expressions-alt` para sonrisa e ira.
+- Extraer los dibujos de `classroom-ref` como decoración, comprobar las fórmulas visibles.
+  Recortar `ui-kit` para marco, botones, iconos, cursor y flecha; `ui-hearts` para las vidas
+  de 0 a 5, siempre enteras. No incrustar diálogos ni preguntas en imágenes.
 
-Escuela de los Alpes, de noche. Eres un alumno que llegó tarde y quedó encerrado con el profesor Rudolf Steiner, que dice
-darte "una última lección".
+## Implementación posterior
 
-### Secuencia completa
-
-| #   | Pantalla                | Qué pasa                                                                                   | Arte                         |
-| --- | ----------------------- | ------------------------------------------------------------------------------------------ | ---------------------------- |
-| 1   | Título                  | Logo, "Press to begin". Una sola lámpara sobre el pupitre.                                 | `title`                      |
-| 2   | Intro 1: la puerta      | Llegas tarde; la puerta se cierra sola con un golpe sordo.                                 | `bg-corridor`                |
-| 3   | Intro 2: el aula        | Aula vacía, un pupitre al centro y una silueta al fondo.                                   | `bg-classroom`               |
-| 4   | Intro 3: el profesor    | Se vuelve. Primer retrato. Frase de presentación.                                          | `portrait-prof-neutral`      |
-| 5   | Intro 4: la regla       | Explica: «Right answers are for you to enjoy. Wrong answers, for me.»                      | `portrait-prof-smile`        |
-| 6   | Ronda de preguntas      | Fondo según la materia, retrato, pregunta, 4 botones, dos barras de vida.                  | `bg-math/physics/chemistry`  |
-| 7a  | Fallo: golpe del profe  | Pantalla oscura, escena estática del golpe, texto seco, vibración.                         | `hit-player-1..3` (+ heavy)  |
-| 7b  | Acierto: golpe tuyo     | Escena estática ridícula, el profe pierde la compostura, texto cómico.                     | `hit-prof-1..3`              |
-| 8   | Reacción                | El retrato del profesor cambia de cara según su vida y tu racha.                           | retratos                     |
-| 9   | Interludio (vida 3 y 1) | Texto de historia: el profesor se descompone o se enfurece.                                | `bg-classroom-dark`          |
-| 10a | Final: ganas            | El profesor humillado huye o cae; amanece; la puerta se abre.                              | `end-win-1..2`               |
-| 10b | Final: pierdes          | Te deja una "nota" y la puerta nunca se abre; plano final inquietante.                     | `end-lose-1..2`              |
-| 11  | Resultados              | Puntuación, mejor racha, botón "Play again".                                               | `bg-results`                 |
-
-### Guion de ejemplo (en inglés, para ajustar tono)
-
-- Título: *The Examiner*. Subtítulo: *Class is never dismissed.*
-- Intro: «You are late. Sit.» / «Tonight we have an exam. A short one. For you.»
-- Pregunta: «Integrate: ∫ 2x dx. Do not guess. I can tell when you guess.»
-- Golpe fuerte: «The ruler cracks across your hand. You hear it before you feel it.»
-- Golpe cómico (acierto): «His chair slides away. He sits on the floor, wig first. A chalk cloud rises.»
-- Vida del profesor en 1: «Impossible… I wrote this exam myself.»
-- Final: ganas: «Dawn. His coat hangs on the door. The door is open.»
-- Final: pierdes: «"See me after class," says the note. It is already after class.»
-
-### Golpes (todos estáticos, un cuadro por escena)
-
-Del profesor (serios, fuertes, riguroso):
-1. La regla de madera cae sobre la mano (primer plano, línea roja, polvo de tiza).
-2. Un libro enorme cerrado de golpe frente al pupitre; ves tus manos temblar.
-3. Un golpe con la pizarra borrada: tu silueta contra la pared, el cuaderno por el aire.
-4. (Pesado, vida 2 o menos) La sombra del profesor llena toda la pantalla; solo se ve el golpe de la regla.
-5. (Pesado, último) Pantalla casi negra, solo la lámpara y su mano alzada.
-
-Tuyos (ridículos y vergonzosos):
-1. Su peluca sale volando y queda colgada de la lámpara.
-2. Se sienta en la silla que no estaba: sentado en el suelo, entre papeles y tiza.
-3. Un pastel de tiza y migas en la cara, con los lentes torcidos.
-4. (Con racha) Su corbata queda atada a la pizarra y él está estirado como un globo.
-5. (Último) Los pantalones se le caen, con calzoncillos con corazones: él se esconde tras el libro.
-
-## Lista de arte necesario
-
-Resolución de trabajo: 320 x 180 para fondos y escenas; los retratos son 96 x 96. Paleta común y oscura (ver abajo).
-
-### A. Personajes (hoja de referencia primero)
-
-1. **Hoja de referencia del profesor**: cuerpo completo, frente y perfil. Figura alta y delgada, traje negro, chaleco,
-   lentes redondos, ojos hundidos, mirada fría. **Se genera primero**: todo lo demás debe parecerse a ella.
-2. **Retratos del profesor (96 x 96)**: `neutral`, `smile` (sonrisa fría), `angry`, `furious`, `hurt` (humillado),
-   `broken` (descompuesto, con la peluca torcida). Son 6.
-3. **Alumno/jugador**: no se ve la cara; solo manos, hombros y la mochila en las escenas de golpe.
-
-### B. Fondos (320 x 180)
-
-`title`, `bg-corridor`, `bg-classroom`, `bg-classroom-dark`, `bg-math`, `bg-physics`, `bg-chemistry`, `bg-results`.
-Los tres de materia comparten aula, pero con detalles distintos (pizarra de fórmulas, péndulo y planos, probetas).
-
-### C. Escenas de golpe (320 x 180)
-
-`hit-player-1..5` y `hit-prof-1..5`. Son 10 cuadros. Las escenas pesadas del profesor son más oscuras y de menos color.
-
-### D. Finales (320 x 180)
-
-`end-win-1..2` (el profesor huye; amanece con la puerta abierta) y `end-lose-1..2` (la nota; la puerta cerrada).
-
-### E. Interfaz
-
-Marco del cuadro de texto, botón de respuesta (normal, pulsado y desactivado), barras de vida con corazones
-(llenos y vacíos), iconos de materia (π, átomo, probeta), flecha de "continuar" y cursor.
-
-### Total aproximado
-
-1 hoja + 6 retratos + 8 fondos + 10 escenas de golpe + 4 finales + ~12 piezas de interfaz = **unas 40 piezas**.
-
-## Dirección de arte
-
-- Pixel art de 16 bits, 2D, sombrío: madera oscura, luz de lámpara verdosa y mucho negro.
-- Paleta limitada de **16 a 24 colores**, repartida en todas las piezas. Parte de la tinta del portal `#201744`.
-- Un acento cálido (ámbar de la lámpara) y uno de peligro (rojo apagado para los golpes del profesor).
-- Los golpes tuyos usan un acento más claro y colorido para que se note el contraste cómico.
-- Sin neón, sin degradados suaves ni sombras difusas, como el resto de la guía.
-- El arte se genera con un modelo de imágenes, luego se reduce a la resolución de trabajo con **cuantización a la
-  paleta**. Así un solo estilo manda en todo. Hay que añadir una sección a `docs/art/style-guide.md`.
-
-## Preguntas
-
-- Banco inicial: **45 preguntas** (15 por materia), con 3 niveles. Cada una: enunciado, 4 respuestas, 1 correcta y
-  una breve explicación que se muestra tras el fallo.
-- Las preguntas se escriben a mano y se revisan una a una. No se confía en un modelo para la corrección.
-- Orden aleatorio por nivel, sin repetir en una partida.
-
-## Código (esbozo)
-
-- `games/examiner/index.html`, `game.js`, `questions.js`, `story.js` y `assets/`.
-- Máquina de estados: `title → intro → question → hit → … → end → results`.
-- Se registra en el salón como una máquina nueva (esto es un cambio aparte en el portal).
-- Pruebas: lógica de vida, selección de preguntas sin repetir y un recorrido e2e de Playwright.
-- Peso: las imágenes no cuentan en la carga inicial del salón (solo se descargan al abrir el juego).
-
-## Decisiones que tomé yo (a revisar)
-
-- Nombre de trabajo: *The Examiner*; carpeta `games/examiner`.
-- Nombre del profesor: **Rudolf Steiner**, exacto, por decisión del usuario. Se le llama «Herr Steiner» o «Dr. Steiner».
-- Su aspecto es una caricatura inspirada en sus retratos históricos conocidos (traje oscuro, bigote, gesto severo).
-- Vida 5 contra 5; 45 preguntas; 3 variantes de golpe por lado al menos, 5 en total.
-- Opción múltiple con 4 respuestas.
-- Resolución base de 320 x 180.
-
-## Fuera de este documento
-
-Aún falta que el usuario apruebe este diseño. Después viene el plan de implementación y la generación de arte.
+Repositorio independiente: `index.html`, `game.js`, `story.js`, `questions.js` y `assets/`.
+No cargar arte del juego con el portal. Probar las dos rutas, cambiar de idioma a mitad
+del turno y comprobar que la pausa y la reanudación no repitan una viñeta ni cobren otra vida.
