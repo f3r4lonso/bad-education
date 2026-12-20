@@ -476,3 +476,43 @@ for (const [name, viewport] of [
     assert.equal(small, 0);
     assert.deepEqual(page.errors, []);
   });
+
+test("expiring and reloading during the TO scene keeps the game", async (t) => {
+  const page = await clockPage(t);
+  await toQuestion(page);
+  await page.clock.runFor(120130);
+  assert.match(await page.locator("main").getAttribute("data-shot"), /^TO\./);
+  const ms = await page.evaluate(() =>
+    JSON.parse(localStorage.getItem("be.run")).moves.at(-1),
+  );
+  assert.equal(ms[0], "expire");
+  assert.ok(ms[1] <= 120000, `ms ${ms[1]}`);
+  await page.reload();
+  await act(page, "resume");
+  assert.match(await page.locator("main").getAttribute("data-shot"), /^TO\./);
+  assert.deepEqual(page.errors, []);
+});
+test("reload mid-second saves the exact spent time on unload", async (t) => {
+  const page = await clockPage(t);
+  // Como Safari/móvil: visibilitychange no avisa al descargar, solo pagehide.
+  await page.addInitScript(() => {
+    const add = document.addEventListener.bind(document);
+    document.addEventListener = (type, ...rest) =>
+      type === "visibilitychange" ? undefined : add(type, ...rest);
+  });
+  await page.reload();
+  await toQuestion(page);
+  await page.clock.runFor(2400);
+  const before = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("be.run")).partial,
+  );
+  await page.reload();
+  const after = await page.evaluate(
+    () => JSON.parse(localStorage.getItem("be.run")).partial,
+  );
+  assert.ok(after >= 2400 && after > before, `before ${before} after ${after}`);
+  await act(page, "resume");
+  const v = await left(page);
+  assert.ok(v <= 118 && v >= 116, `left ${v}`);
+  assert.deepEqual(page.errors, []);
+});

@@ -50,7 +50,7 @@
     };
     for (const entry of run.moves) {
       const [action, ms] = timed && Array.isArray(entry) ? entry : [entry, 0];
-      if (!Number.isFinite(ms) || ms < 0 || ms > Exam.CLOCK) return null;
+      if (!Number.isFinite(ms) || ms < 0 || ms > s.left) return null;
       const after = Exam.step(s, action, ms);
       if (after === s || after.phase === "result") return null;
       s = after;
@@ -442,7 +442,7 @@
   }
   function move(action) {
     // `act` ya sumó el tiempo; una respuesta que llega antes que "expire" gana.
-    const ms = Math.round(spent);
+    const ms = Math.round(Math.min(spent, state.left));
     const after = Exam.step(state, action, ms);
     if (after === state) return false;
     state = after;
@@ -486,6 +486,7 @@
     showClock();
     if (mark - lastSave >= 1000) persist();
   }, 250);
+  globalThis.addEventListener("pagehide", persist);
   document.addEventListener("visibilitychange", () => {
     if (document.hidden) {
       lap(true);
