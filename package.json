@@ -3,7 +3,7 @@
   "private": true,
   "scripts": {
     "export": "node tools/export.mjs",
-    "test": "node --test tests/engine.test.mjs tests/game.spec.mjs",
+    "test": "node --test tests/engine.test.mjs tests/game.spec.mjs tests/sync.test.mjs",
     "lint": "eslint ."
   },
   "devDependencies": {
@@ -11,3 +11,4 @@
     "playwright": "1.65.2"
   }
 }
+
