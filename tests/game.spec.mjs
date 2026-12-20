@@ -306,6 +306,61 @@ test("clock only runs on a visible question", async (t) => {
   assert.match(await clock.innerText(), /1:5\d|1:4\d/);
   assert.deepEqual(page.errors, []);
 });
+test("tension is clamped, muted and off in dialogue", async (t) => {
+  const page = await clockPage(t);
+  const result = await page.evaluate(() => {
+    const out = {};
+    delete globalThis.AudioContext;
+    try {
+      globalThis.Sound.setTension(2);
+      globalThis.Sound.setTension(-1);
+      out.noContext = true;
+    } catch {
+      out.noContext = false;
+    }
+    let oscillators = 0;
+    const node = () => ({
+      connect: (n) => n,
+      gain: {
+        value: 1,
+        setValueAtTime() {},
+        cancelScheduledValues() {},
+        linearRampToValueAtTime() {},
+        exponentialRampToValueAtTime() {},
+        setTargetAtTime() {},
+      },
+    });
+    globalThis.AudioContext = class {
+      currentTime = 0;
+      state = "running";
+      sampleRate = 8000;
+      destination = node();
+      createGain = node;
+      createBiquadFilter = () => ({ ...node(), frequency: { value: 0 } });
+      createBuffer = () => ({ getChannelData: () => new Float32Array(8) });
+      createOscillator() {
+        oscillators++;
+        return {
+          ...node(),
+          frequency: {
+            setValueAtTime() {},
+            exponentialRampToValueAtTime() {},
+          },
+          start() {},
+          stop() {},
+        };
+      }
+    };
+    globalThis.Sound.configure(false, false);
+    globalThis.Sound.setTension(1);
+    globalThis.Sound.setTension(0);
+    out.oscillators = oscillators;
+    return out;
+  });
+  assert.equal(result.noContext, true);
+  assert.equal(result.oscillators, 0);
+  assert.deepEqual(page.errors, []);
+});
 test("pause and hidden tab stop the clock", async (t) => {
   const page = await clockPage(t);
   await toQuestion(page);

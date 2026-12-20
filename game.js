@@ -297,6 +297,7 @@
   function render() {
     globalThis.clearTimeout(autoAdvance);
     document.documentElement.lang = pref.lang;
+    tune();
     const playing = screen === "play";
     const id = state?.line || "";
     const intro = /^0[12]\./.test(id);
@@ -375,7 +376,16 @@
       run.partial = Math.round(Math.min(spent, state.left));
     store("run", run);
   }
+  // Tensión musical: solo con reloj y pregunta a la vista; cualquier diálogo la baja a 0.
+  function tune() {
+    const live =
+      screen === "play" && state?.left != null && state.phase === "question";
+    Sound.setTension(
+      live && !state.line ? 1 - (state.left - spent) / Exam.CLOCK : 0,
+    );
+  }
   function showClock() {
+    tune();
     const el = section.querySelector(".clock");
     if (!el || state?.left == null) return;
     const n = secondsLeft();
