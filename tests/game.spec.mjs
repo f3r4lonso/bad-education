@@ -909,7 +909,8 @@ for (const [name, viewport] of [
 test("expiring and reloading during the TO scene keeps the game", async (t) => {
   const page = await clockPage(t);
   await toQuestion(page);
-  await page.clock.runFor(120130);
+  // Más de un periodo de 250 ms de margen: el intervalo puede caer entre 120000 y 120130.
+  await page.clock.runFor(120600);
   assert.match(await page.locator("main").getAttribute("data-shot"), /^TO\./);
   const ms = await page.evaluate(() =>
     JSON.parse(localStorage.getItem("be.run")).moves.at(-1),
