@@ -3,7 +3,7 @@ export default [
     files: ["**/*.js", "**/*.mjs"],
     languageOptions: {
       globals: Object.fromEntries(
-        "Story Questions Exam Figures document localStorage AudioContext setTimeout setInterval clearInterval URL innerWidth Sound process console"
+        "Story Questions Exam Figures document localStorage AudioContext setTimeout clearTimeout setInterval clearInterval URL innerWidth Sound process console"
           .split(" ")
           .map((k) => [k, "readonly"]),
       ),

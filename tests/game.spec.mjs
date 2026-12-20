@@ -232,6 +232,7 @@ test("legacy saves keep original questions and three-subject rotation", async (t
     await page.locator(".board").innerText({ timeout: 1500 }),
     /24 francs/,
   );
+  assert.equal(await page.locator(".figure").count(), 0, "v1 shows no figures");
 });
 test("pause, language, mute, reload, invalid save and longest prompt", async (t) => {
   const browser = await chromium.launch();
@@ -619,6 +620,120 @@ test("tension is clamped, muted and off in dialogue", async (t) => {
   assert.equal(result.noContext, true);
   assert.equal(result.oscillators, 0);
   assert.deepEqual(page.errors, []);
+});
+const spyTension = (page) =>
+  page.evaluate(() => {
+    globalThis.__tension = [];
+    const original = globalThis.Sound.setTension;
+    globalThis.Sound.setTension = (v) => {
+      globalThis.__tension.push(v);
+      return original(v);
+    };
+  });
+const lastTension = (page) =>
+  page.evaluate(() => globalThis.__tension.at(-1));
+test("tension follows the clock: 0 in dialogue, > 0 on a timed question", async (t) => {
+  const page = await clockPage(t);
+  await spyTension(page);
+  await act(page, "new");
+  await act(page, "start");
+  assert.equal(await lastTension(page), 0, "dialogue line");
+  await act(page, "skip");
+  while ((await phase(page)) !== "question") await act(page, "next");
+  await page.clock.runFor(40000);
+  assert.ok((await lastTension(page)) > 0, "question with time spent");
+  const key = await page.evaluate(
+    () => Questions[document.querySelector("[data-id]").dataset.id].key,
+  );
+  await page.locator("[data-choice]").nth(key).click();
+  assert.equal(await lastTension(page), 0, "dialogue after answering");
+  assert.deepEqual(page.errors, []);
+});
+test("a v2 save has no clock, so no tension", async (t) => {
+  const page = await clockPage(t);
+  await page.evaluate(() => {
+    const deck = [];
+    for (let i = 0; i < 9; i++) {
+      const group = "MPCN"[i % 4] + "112233333"[i];
+      deck.push(
+        Object.keys(Questions).find(
+          (k) => k.startsWith(group) && !deck.includes(k),
+        ),
+      );
+    }
+    localStorage.setItem(
+      "be.run",
+      JSON.stringify({ version: 2, deck, moves: [] }),
+    );
+  });
+  await page.reload();
+  await spyTension(page);
+  await act(page, "resume");
+  await act(page, "skip");
+  while ((await phase(page)) !== "question") await act(page, "next");
+  await page.clock.runFor(20000);
+  assert.equal(await page.locator(".clock").count(), 0);
+  assert.equal(await lastTension(page), 0);
+  assert.deepEqual(page.errors, []);
+});
+test("the TO.01 cue (bell) is registered and plays", async (t) => {
+  const page = await clockPage(t);
+  const rings = await page.evaluate(() => {
+    let oscillators = 0;
+    const node = () => ({
+      connect: (n) => n,
+      gain: {
+        value: 1,
+        setValueAtTime() {},
+        cancelScheduledValues() {},
+        linearRampToValueAtTime() {},
+        exponentialRampToValueAtTime() {},
+        setTargetAtTime() {},
+      },
+    });
+    globalThis.AudioContext = class {
+      currentTime = 0;
+      state = "running";
+      sampleRate = 8000;
+      destination = node();
+      createGain = node;
+      createBiquadFilter = () => ({ ...node(), frequency: { value: 0 } });
+      createBuffer = () => ({ getChannelData: () => new Float32Array(8) });
+      createOscillator() {
+        oscillators++;
+        return {
+          ...node(),
+          frequency: { setValueAtTime() {}, exponentialRampToValueAtTime() {} },
+          start() {},
+          stop() {},
+        };
+      }
+    };
+    globalThis.Sound.configure(false, true);
+    globalThis.Sound.playCue("TO.01");
+    return oscillators;
+  });
+  assert.equal(rings, 4, "bell = four partials");
+});
+test("system reduced motion is not frozen by unrelated clicks", async (t) => {
+  const page = await shakePage(t, { options: {} });
+  await act(page, "options");
+  await act(page, "back");
+  assert.equal(
+    await page.evaluate(
+      () => "motion" in JSON.parse(localStorage["be.options"]),
+    ),
+    false,
+    "motion not persisted before the player toggles it",
+  );
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await act(page, "options");
+  assert.match(await page.locator('[data-action="motion"]').innerText(), /Off/);
+  await page.locator('[data-action="motion"]').click();
+  assert.equal(
+    await page.evaluate(() => JSON.parse(localStorage["be.options"]).motion),
+    true,
+  );
 });
 test("pause and hidden tab stop the clock", async (t) => {
   const page = await clockPage(t);
