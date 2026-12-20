@@ -248,6 +248,133 @@ for (const win of [true, false])
     assert.deepEqual(errors, []);
   });
 
+// ---- Cámara en los golpes ----
+const shakeLines = {
+  "F1.02": "shake-f1",
+  "F2.03": "shake-f2",
+  "F3.09": "shake-f3",
+  "F4.04": "shake-f4",
+  "F5.04": "shake-f5",
+};
+async function shakePage(t, { reduced = false, options = {} } = {}) {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await (
+    await browser.newContext({
+      viewport: { width: 1280, height: 720 },
+      reducedMotion: reduced ? "reduce" : "no-preference",
+    })
+  ).newPage();
+  page.errors = [];
+  page.on("pageerror", (e) => page.errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") page.errors.push(m.text());
+  });
+  await page.goto(url);
+  await page.evaluate(
+    (o) =>
+      localStorage.setItem(
+        "be.options",
+        JSON.stringify({ lang: "en", music: false, sound: false, ...o }),
+      ),
+    options,
+  );
+  await page.reload();
+  return page;
+}
+// Juega una derrota (respuestas erróneas) y devuelve las clases shake-* vistas por línea.
+async function defeatRun(page) {
+  await page.evaluate(() => {
+    globalThis.__seen = {};
+    const main = document.querySelector("main");
+    new globalThis.MutationObserver(() => {
+      const c = [...main.classList].filter((x) => x.startsWith("shake-"));
+      const seen = (globalThis.__seen[main.dataset.shot] ??= []);
+      for (const x of c) if (!seen.includes(x)) seen.push(x);
+    }).observe(main, { attributes: true });
+  });
+  await act(page, "new");
+  await act(page, "start");
+  await act(page, "skip");
+  for (let i = 0; i < 180; i++) {
+    const p = await phase(page);
+    if (p === "result") break;
+    if (p === "question") {
+      const key = await page.evaluate(
+        () => Questions[document.querySelector("[data-id]").dataset.id].key,
+      );
+      await page.locator("[data-choice]").nth((key + 1) % 4).click();
+    } else await act(page, "next");
+  }
+  return page.evaluate(() => globalThis.__seen);
+}
+test("motion on: every hit gets its own shake class and drops it on animationend", async (t) => {
+  const page = await shakePage(t);
+  const seen = await defeatRun(page);
+  for (const [line, cls] of Object.entries(shakeLines))
+    assert.deepEqual(seen[line], [cls], line);
+  // Las demás líneas nunca tiemblan.
+  for (const [line, list] of Object.entries(seen))
+    if (!shakeLines[line]) assert.deepEqual(list, [], line);
+  assert.deepEqual(page.errors, []);
+});
+test("the shake class is removed when the animation ends, not on line change", async (t) => {
+  const page = await shakePage(t);
+  await act(page, "new");
+  await act(page, "start");
+  await act(page, "skip");
+  for (let i = 0; i < 100; i++) {
+    if ((await phase(page)) === "question") {
+      const key = await page.evaluate(
+        () => Questions[document.querySelector("[data-id]").dataset.id].key,
+      );
+      await page.locator("[data-choice]").nth((key + 1) % 4).click();
+    } else if (
+      (await page.locator("main").getAttribute("data-shot")) === "F1.02"
+    )
+      break;
+    else await act(page, "next");
+  }
+  const main = page.locator("main");
+  assert.equal(await main.getAttribute("data-shot"), "F1.02");
+  assert.match(await main.getAttribute("class"), /shake-f1/);
+  await page.waitForFunction(
+    () => !document.querySelector("main").classList.contains("shake-f1"),
+  );
+  assert.equal(await main.getAttribute("data-shot"), "F1.02");
+  assert.deepEqual(page.errors, []);
+});
+for (const [name, opts] of [
+  ["prefers-reduced-motion", { reduced: true }],
+  ["motion option off", { options: { motion: false } }],
+])
+  test(`no shake with ${name}`, async (t) => {
+    const page = await shakePage(t, opts);
+    const seen = await defeatRun(page);
+    assert.ok(seen["F1.02"], "the run reaches F1.02");
+    for (const [line, list] of Object.entries(seen))
+      assert.deepEqual(list, [], line);
+    assert.deepEqual(page.errors, []);
+  });
+test("motion option: on by default, off under reduced motion, persists", async (t) => {
+  const page = await shakePage(t);
+  await act(page, "options");
+  const btn = page.locator('[data-action="motion"]');
+  assert.match(await btn.innerText(), /On/);
+  assert.ok((await btn.boundingBox()).height >= 44);
+  await btn.click();
+  assert.match(await btn.innerText(), /Off/);
+  assert.equal(
+    await page.evaluate(() => JSON.parse(localStorage["be.options"]).motion),
+    false,
+  );
+  await page.reload();
+  await act(page, "options");
+  assert.match(await btn.innerText(), /Off/);
+  const reduced = await shakePage(t, { reduced: true, options: {} });
+  await act(reduced, "options");
+  assert.match(await reduced.locator('[data-action="motion"]').innerText(), /Off/);
+});
 // ---- Reloj (v3) ----
 const clockPage = async (
   t,

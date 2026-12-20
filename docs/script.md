@@ -294,7 +294,7 @@ Los puntos suspensivos marcan una pausa dentro de la misma intervención.
 | MUSIC | Music | Música |
 | SOUND | Sound effects | Efectos de sonido |
 | CAPTIONS | Sound captions | Subtítulos de sonido |
-| MOTION | Reduce motion | Reducir movimiento |
+| MOTION | Camera shake | Movimiento |
 | ON | On | Sí |
 | OFF | Off | No |
 | BACK | Back | Volver |

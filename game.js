@@ -24,6 +24,19 @@
     captions: saved?.captions !== false,
     sound: saved?.sound !== false,
     music: saved?.music !== false,
+    // Sin preferencia guardada, respeta prefers-reduced-motion del sistema.
+    motion:
+      typeof saved?.motion === "boolean"
+        ? saved.motion
+        : !globalThis.matchMedia?.("(prefers-reduced-motion: reduce)").matches,
+  };
+  // Golpes con cámara: línea de la historia -> clase de `main`.
+  const shakes = {
+    "F1.02": "shake-f1",
+    "F2.03": "shake-f2",
+    "F3.09": "shake-f3",
+    "F4.04": "shake-f4",
+    "F5.04": "shake-f5",
   };
   // Replay inputs instead of trusting a stored score, line or life count.
   let moves = [];
@@ -276,7 +289,7 @@
         return (
           `<h2>${t("LANGUAGE")}</h2>` +
           languages +
-          ["sound", "music", "captions"]
+          ["sound", "music", "captions", "motion"]
             .map((k) =>
               button(k, t(k.toUpperCase()) + ": " + t(pref[k] ? "ON" : "OFF")),
             )
@@ -296,6 +309,8 @@
   let autoAdvance;
   function render() {
     globalThis.clearTimeout(autoAdvance);
+    const prevShot = main.dataset.shot;
+    const shaking = [...main.classList].find((c) => c.startsWith("shake-"));
     document.documentElement.lang = pref.lang;
     tune();
     const playing = screen === "play";
@@ -312,6 +327,17 @@
             ["F5.04", "A5.04", "V.10", "F3.09", "F4.05", "F4.06"].includes(id)
           ? "dark"
           : "";
+    // La cámara solo tiembla al entrar en el golpe; la clase se quita en
+    // `animationend`, así que un render que no cambia de línea la conserva.
+    const shake = playing && pref.motion ? shakes[id] : undefined;
+    if (shake) {
+      if (shaking === shake && prevShot === id) main.classList.add(shake);
+      else {
+        // Reentrar en la misma línea reinicia la animación desde cero.
+        void main.offsetWidth;
+        main.classList.add(shake);
+      }
+    }
     const src = playing
       ? background(id)
       : screen === "result" ||
@@ -418,6 +444,7 @@
       case "sound":
       case "music":
       case "captions":
+      case "motion":
         pref[action] = !pref[action];
         break;
       case "resume":
@@ -461,6 +488,10 @@
     if (pref.sound) Sound.playCue(state.line || state.phase);
     return true;
   }
+  main.addEventListener("animationend", (e) => {
+    if (e.target === scene && e.animationName.startsWith("shake-"))
+      main.classList.remove(...Object.values(shakes));
+  });
   main.addEventListener("click", (e) => {
     const b = e.target.closest("button");
     if (b) act(b.dataset.action ?? Number(b.dataset.choice));

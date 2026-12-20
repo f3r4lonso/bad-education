@@ -742,8 +742,8 @@ globalThis.Story = {
   },
   "MOTION": {
     "voice": "",
-    "en": "Reduce motion",
-    "es": "Reducir movimiento"
+    "en": "Camera shake",
+    "es": "Movimiento"
   },
   "ON": {
     "voice": "",
