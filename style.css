@@ -291,6 +291,30 @@ main:has(.board) section {
   font: 600 max(16px, 0.82em) Georgia;
   color: #e3ddc7;
 }
+.clock {
+  font: 700 max(16px, 0.9em) Georgia;
+  font-variant-numeric: tabular-nums;
+  color: #fffcee;
+  background: #0b1514;
+  border: 2px solid #916544;
+  padding: 1px 10px;
+  text-shadow: none;
+}
+.clock.low {
+  color: #ffb09c;
+  border-color: #e0533d;
+  animation: low 1s steps(2) infinite;
+}
+@keyframes low {
+  50% {
+    background: #3a1510;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .clock.low {
+    animation: none;
+  }
+}
 .board strong {
   text-decoration: underline;
   text-underline-offset: 0.25em;

@@ -160,7 +160,8 @@ test("pause, language, mute, reload, invalid save and longest prompt", async (t)
   assert.match(await page.locator("section").innerText(), /Correct answer/);
   assert.equal(await page.locator("[data-id]").getAttribute("data-id"), id);
   assert.ok((await page.locator(".review").innerText()).includes("✗"));
-  await page.evaluate(() => localStorage.setItem("be.run", '{"deck":[]}'));
+  // El guardado se inyecta antes del script: al descargar, visibilitychange guarda la partida viva.
+  await page.addInitScript(() => localStorage.setItem("be.run", '{"deck":[]}'));
   await page.reload();
   assert.equal(await page.locator("[data-action=resume]").count(), 0);
   await click("options");
@@ -245,4 +246,233 @@ for (const win of [true, false])
     );
     await click("again");
     assert.deepEqual(errors, []);
+  });
+
+// ---- Reloj (v3) ----
+const clockPage = async (
+  t,
+  viewport = { width: 1280, height: 720 },
+  lang = "en",
+) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport });
+  page.setDefaultTimeout(2500);
+  page.errors = [];
+  page.on("pageerror", (e) => page.errors.push(e.message));
+  page.on("console", (m) => {
+    if (m.type() === "error") page.errors.push(m.text());
+  });
+  await page.clock.install();
+  await page.goto(url);
+  await page.evaluate(
+    (lang) =>
+      localStorage.setItem(
+        "be.options",
+        JSON.stringify({ lang, music: false, sound: false }),
+      ),
+    lang,
+  );
+  await page.reload();
+  return page;
+};
+const act = (page, id) => page.locator(`[data-action="${id}"]`).click();
+const phase = (page) => page.locator("main").getAttribute("data-phase");
+const left = async (page) =>
+  Number(await page.locator("main").getAttribute("data-left"));
+async function toQuestion(page) {
+  await act(page, "new");
+  await act(page, "start");
+  await act(page, "skip");
+  while ((await phase(page)) !== "question") await act(page, "next");
+}
+test("clock only runs on a visible question", async (t) => {
+  const page = await clockPage(t);
+  await act(page, "new");
+  await act(page, "start");
+  await act(page, "skip");
+  assert.equal(await left(page), 120);
+  assert.equal(await page.locator(".clock").count(), 0);
+  await page.clock.runFor(10000);
+  assert.equal(await left(page), 120);
+  while ((await phase(page)) !== "question") await act(page, "next");
+  const clock = page.locator(".clock");
+  assert.equal(await clock.getAttribute("role"), "timer");
+  assert.match(await clock.getAttribute("aria-label"), /Time left/);
+  assert.equal(await left(page), 120);
+  await page.clock.runFor(10000);
+  const after = await left(page);
+  assert.ok(after >= 108 && after <= 111, `left ${after}`);
+  assert.match(await clock.innerText(), /1:5\d|1:4\d/);
+  assert.deepEqual(page.errors, []);
+});
+test("pause and hidden tab stop the clock", async (t) => {
+  const page = await clockPage(t);
+  await toQuestion(page);
+  await page.clock.runFor(5000);
+  await act(page, "pause");
+  await page.clock.runFor(30000);
+  await act(page, "resume");
+  const v0 = await left(page);
+  assert.ok(v0 >= 113 && v0 <= 116, `left ${v0}`);
+  const visibility = (hidden) =>
+    page.evaluate((hidden) => {
+      Object.defineProperty(document, "hidden", {
+        get: () => hidden,
+        configurable: true,
+      });
+      document.dispatchEvent(new globalThis.Event("visibilitychange"));
+    }, hidden);
+  await visibility(true);
+  await page.clock.runFor(30000);
+  await visibility(false);
+  const v1 = await left(page);
+  assert.ok(v0 - v1 <= 1, `${v0} -> ${v1}`);
+  await page.clock.runFor(3000);
+  assert.ok(v1 - (await left(page)) >= 2);
+  assert.deepEqual(page.errors, []);
+});
+test("reload keeps spent time", async (t) => {
+  const page = await clockPage(t);
+  await toQuestion(page);
+  await page.clock.runFor(21000);
+  await page.reload();
+  await act(page, "resume");
+  const v = await left(page);
+  assert.ok(v <= 100 && v >= 95, `left ${v}`);
+  assert.equal(await phase(page), "question");
+  assert.deepEqual(page.errors, []);
+});
+test("expiry reaches defeat without losing a heart", async (t) => {
+  const page = await clockPage(t);
+  await toQuestion(page);
+  await page.clock.runFor(125000);
+  assert.equal(await phase(page), "story");
+  assert.match(await page.locator("main").getAttribute("data-shot"), /^TO\./);
+  for (const hud of await page.locator(".hud").all())
+    assert.match(await hud.getAttribute("aria-label"), /5\/5/);
+  for (let i = 0; i < 60 && (await phase(page)) !== "result"; i++)
+    await act(page, "next");
+  assert.equal(await phase(page), "result");
+  assert.match(await page.locator("main").innerText(), /See me after class/);
+  assert.equal(await page.evaluate(() => localStorage.getItem("be.run")), null);
+  assert.deepEqual(page.errors, []);
+});
+test("language and options do not reset the clock", async (t) => {
+  const page = await clockPage(t, { width: 360, height: 640 });
+  await toQuestion(page);
+  await page.clock.runFor(10000);
+  await act(page, "pause");
+  await act(page, "options");
+  await act(page, "es");
+  await act(page, "sound");
+  await act(page, "back");
+  await act(page, "resume");
+  const v = await left(page);
+  assert.ok(v >= 108 && v <= 111, `left ${v}`);
+  assert.match(
+    await page.locator(".clock").getAttribute("aria-label"),
+    /Tiempo restante/,
+  );
+  await page.clock.runFor(5000);
+  assert.ok(v - (await left(page)) >= 4);
+  assert.deepEqual(page.errors, []);
+});
+test("low clock is flagged and the last seconds still answer", async (t) => {
+  const page = await clockPage(t);
+  await toQuestion(page);
+  await page.clock.runFor(85000);
+  assert.equal(await page.locator(".clock.low").count(), 0);
+  await page.clock.runFor(10000);
+  assert.equal(await page.locator(".clock.low").count(), 1);
+  const key = await page.evaluate(
+    () => Questions[document.querySelector("[data-id]").dataset.id].key,
+  );
+  await page.locator("[data-choice]").nth(key).click();
+  assert.equal(await page.locator(".clock").count(), 0);
+  await page.clock.runFor(60000);
+  assert.notEqual(await page.locator("main").getAttribute("data-shot"), "");
+  assert.ok(
+    !/^TO\./.test(await page.locator("main").getAttribute("data-shot")),
+  );
+  assert.deepEqual(page.errors, []);
+});
+test("an answer past the budget expires and a later expire is ignored", async (t) => {
+  const page = await clockPage(t);
+  const result = await page.evaluate(() => {
+    let s = Exam.newGame(() => 0);
+    s = Exam.step(s, "skip");
+    while (s.phase !== "question") s = Exam.step(s, "next");
+    const key = Exam.bank(s.version)[s.deck[0]].key;
+    const early = Exam.step(s, key, s.left - 1);
+    const late = Exam.step(s, key, s.left);
+    const again = Exam.step(late, "expire", 5);
+    return {
+      early: [early.a, early.timedOut ?? false, early.left],
+      late: [late.a, late.f, late.timedOut, late.left],
+      same: again === late,
+    };
+  });
+  assert.deepEqual(result.early, [1, false, 1]);
+  assert.deepEqual(result.late, [0, 0, true, 0]);
+  assert.ok(result.same);
+});
+test("v1 and v2 saves have no clock; v3 saves validate partial", async (t) => {
+  const page = await clockPage(t);
+  const save = (run) =>
+    page.addInitScript(
+      (run) => localStorage.setItem("be.run", JSON.stringify(run)),
+      run,
+    );
+  const deck2 = await page.evaluate(() => Exam.newGame().deck);
+  const plain = ["skip", "next", "next"];
+  const pairs = plain.map((a) => [a, 0]);
+  await save({ version: 2, deck: deck2, moves: plain });
+  await page.reload();
+  await act(page, "resume");
+  assert.equal(await phase(page), "question");
+  assert.equal(await page.locator(".clock").count(), 0);
+  assert.equal(await page.locator("main").getAttribute("data-left"), null);
+  for (const partial of [-1, 200000, "x"]) {
+    await save({ version: 3, deck: deck2, moves: pairs, partial });
+    await page.reload();
+    assert.equal(
+      await page.locator("[data-action=resume]").count(),
+      0,
+      partial,
+    );
+  }
+  await save({ version: 3, deck: deck2, moves: pairs, partial: 30000 });
+  await page.reload();
+  await act(page, "resume");
+  const v = await left(page);
+  assert.ok(v >= 89 && v <= 90, `left ${v}`);
+  assert.deepEqual(page.errors, []);
+});
+for (const [name, viewport] of [
+  ["desktop", { width: 1280, height: 720 }],
+  ["mobile", { width: 360, height: 640 }],
+])
+  test(`clock screenshot ${name}`, async (t) => {
+    const page = await clockPage(t, viewport);
+    await toQuestion(page);
+    await page.clock.runFor(95000);
+    const dir = new URL(
+      "../.superpowers/sdd/2026-12-20-tiempo-arte/",
+      import.meta.url,
+    );
+    await page.screenshot({
+      path: new URL(`task-3-${name}.png`, dir).pathname.replace(
+        /^\/(\w:)/,
+        "$1",
+      ),
+    });
+    const small = await page.evaluate(
+      () =>
+        [...document.querySelectorAll("button")].filter(
+          (b) => b.getBoundingClientRect().height < 44,
+        ).length,
+    );
+    assert.equal(small, 0);
+    assert.deepEqual(page.errors, []);
   });

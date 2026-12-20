@@ -27,6 +27,11 @@
   };
   // Replay inputs instead of trusting a stored score, line or life count.
   let moves = [];
+  // Reloj de la partida (v3): `spent` son los ms gastados en la pregunta abierta
+  // y `mark` el último instante contado. Solo corre con la pregunta a la vista.
+  let spent = 0,
+    mark = globalThis.performance.now(),
+    lastSave = mark;
   function loadGame() {
     const run = read("run");
     if (
@@ -35,13 +40,34 @@
       run.moves.length > 300
     )
       return null;
-    let s = { ...Exam.newGame(), version: run.version, deck: run.deck };
-    for (const action of run.moves) {
-      const after = Exam.step(s, action);
+    const timed = run.version === 3;
+    // v1 y v2 no tienen reloj.
+    let s = {
+      ...Exam.newGame(),
+      version: run.version,
+      deck: run.deck,
+      left: timed ? Exam.CLOCK : null,
+    };
+    for (const entry of run.moves) {
+      const [action, ms] = timed && Array.isArray(entry) ? entry : [entry, 0];
+      if (!Number.isFinite(ms) || ms < 0 || ms > Exam.CLOCK) return null;
+      const after = Exam.step(s, action, ms);
       if (after === s || after.phase === "result") return null;
       s = after;
     }
-    moves = run.moves;
+    let partial = 0;
+    if (timed && run.partial !== undefined) {
+      partial = run.partial;
+      if (
+        !Number.isFinite(partial) ||
+        partial < 0 ||
+        partial > s.left ||
+        (s.phase !== "question" && partial > 0)
+      )
+        return null;
+    }
+    moves = run.moves.map((m) => (timed && !Array.isArray(m) ? [m, 0] : m));
+    spent = partial;
     return s;
   }
   let state = loadGame(),
@@ -180,6 +206,13 @@
     return `<div class="dialogue">${speaker ? portrait(id, voice) : ""}<div class="copy">
       ${speaker || mark ? `<strong>${speaker || mark}</strong>` : ""}<p>${t(id)}</p></div>${next()}</div>`;
   }
+  const secondsLeft = () => Math.ceil(Math.max(0, state.left - spent) / 1000);
+  const clockText = (n) =>
+    `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
+  const clock = () => {
+    const n = secondsLeft();
+    return `<span class="clock${n < 30 ? " low" : ""}" role="timer" aria-label="${t("CLOCK", { n })}">${clockText(n)}</span>`;
+  };
   const option = (value) => {
     const v = value.split(" / ").at(pref.lang === "en" ? 0 : -1);
     return pref.lang === "es"
@@ -191,7 +224,7 @@
     const n = s.a + s.f - Number(reviewing),
       id = s.deck[n],
       q = Exam.bank(s.version)[id];
-    const top = `<div class="bar" data-id="${id}"><strong>${t("SUBJECT." + id[0])}</strong>${t("ROUND", { n: n + 1 })}</div>`;
+    const top = `<div class="bar" data-id="${id}"><strong>${t("SUBJECT." + id[0])}</strong>${t("ROUND", { n: n + 1 })}${s.left != null && !reviewing ? clock() : ""}</div>`;
     const board = `<div class="board"><img class="examiner ${attitude()}" src="${img(attitude())}" alt="Steiner">${top}<p>${q[pref.lang]}</p></div>`;
     if (reviewing)
       return `${board}<div class="review"><div class="bar"><span>✗ ${option(q.options[s.choice])}</span><strong>✓ ${t("ANSWER", { answer: option(q.options[q.key]) })}</strong></div>
@@ -269,6 +302,8 @@
     const intro = /^0[12]\./.test(id);
     main.dataset.phase = playing ? state.phase : screen;
     main.dataset.shot = playing ? id : "";
+    if (playing && state.left != null) main.dataset.left = secondsLeft();
+    else delete main.dataset.left;
     main.className =
       id === "A5.08" && playing
         ? "detail"
@@ -320,7 +355,37 @@
     const content = playing ? (id ? dialogue(id) : exam(state)) : menu();
     section.innerHTML = `<div class="panel">${content}</div>`;
   }
+  const ticking = (ignoreHidden = false) =>
+    screen === "play" &&
+    state?.left != null &&
+    state.phase === "question" &&
+    (ignoreHidden || !document.hidden);
+  // Suma al reloj el tiempo transcurrido desde `mark` si la pregunta está a la vista.
+  function lap(ignoreHidden = false) {
+    const now = globalThis.performance.now();
+    if (ticking(ignoreHidden)) spent += now - mark;
+    mark = now;
+  }
+  function persist() {
+    lap();
+    lastSave = mark;
+    if (!state || screen === "result" || state.phase === "result") return;
+    const run = { version: state.version, deck: state.deck, moves };
+    if (state.version === 3)
+      run.partial = Math.round(Math.min(spent, state.left));
+    store("run", run);
+  }
+  function showClock() {
+    const el = section.querySelector(".clock");
+    if (!el || state?.left == null) return;
+    const n = secondsLeft();
+    main.dataset.left = n;
+    el.textContent = clockText(n);
+    el.setAttribute("aria-label", t("CLOCK", { n }));
+    el.classList.toggle("low", n < 30);
+  }
   function act(action) {
+    lap();
     switch (action) {
       case "es":
       case "en":
@@ -337,6 +402,7 @@
       case "again":
         state = Exam.newGame();
         moves = [];
+        spent = 0;
         screen = "play";
         break;
       case "sound":
@@ -371,15 +437,17 @@
     if (pref.sound && action === "start") Sound.playCue("start");
     if (screen !== "language") store("options", pref);
     if (screen === "result") store("run", null);
-    if (screen === "play")
-      store("run", { version: state.version, deck: state.deck, moves });
+    if (screen === "play" || screen === "pause") persist();
     render();
   }
   function move(action) {
-    const after = Exam.step(state, action);
+    // `act` ya sumó el tiempo; una respuesta que llega antes que "expire" gana.
+    const ms = Math.round(spent);
+    const after = Exam.step(state, action, ms);
     if (after === state) return false;
     state = after;
-    moves.push(action);
+    moves.push(state.version === 3 ? [action, ms] : action);
+    spent = 0;
     if (pref.sound) Sound.playCue(state.line || state.phase);
     return true;
   }
@@ -410,4 +478,18 @@
     }
   });
   render();
+  // Un solo intervalo: cuenta, actualiza el reloj, caduca y guarda cada 1000 ms.
+  setInterval(() => {
+    lap();
+    if (!ticking()) return;
+    if (spent >= state.left) return act("expire");
+    showClock();
+    if (mark - lastSave >= 1000) persist();
+  }, 250);
+  document.addEventListener("visibilitychange", () => {
+    if (document.hidden) {
+      lap(true);
+      persist();
+    } else mark = globalThis.performance.now();
+  });
 })();

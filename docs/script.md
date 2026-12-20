@@ -251,7 +251,7 @@ Los puntos suspensivos marcan una pausa dentro de la misma intervención.
 
 ## TO · Time's up / Se acabó el tiempo
 
-*Se agota el reloj de la pregunta (dos minutos). Sin vidas perdidas ni corrección: la campana suena antes de la última respuesta y la escena enlaza con D.*
+*Se agota el reloj de la partida (dos minutos en total, no por pregunta). Sin vidas perdidas ni corrección: la campana suena antes de la última respuesta y la escena enlaza con D.*
 
 | ID | Voz | English | Español |
 |---|---|---|---|
@@ -312,6 +312,7 @@ Los puntos suspensivos marcan una pausa dentro de la misma intervención.
 | SUBJECT.N | Natural Sciences | Ciencias Naturales |
 | ROUND | Question {n} | Pregunta {n} |
 | LIFE | {name}: {n}/5 hearts | {name}: {n}/5 corazones |
+| CLOCK | Time left: {n} s | Tiempo restante: {n} s |
 | CORRECT | Correct | Correcto |
 | INCORRECT | Incorrect | Incorrecto |
 | ANSWER | Correct answer: {answer} | Respuesta correcta: {answer} |

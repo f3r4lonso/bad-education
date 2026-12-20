@@ -6,7 +6,7 @@ import "../legacyquestions.js";
 import "../engine.js";
 const { newGame, step, score } = globalThis.Exam;
 test("complete bilingual data", () => {
-  assert.equal(Object.keys(Story).length, 183);
+  assert.equal(Object.keys(Story).length, 184);
   assert.equal(Object.keys(Questions).length, 60);
   assert.equal(Object.keys(Exam.bank(1)).length, 45);
   for (const m of "MPCN")

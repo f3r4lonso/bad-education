@@ -830,6 +830,11 @@ globalThis.Story = {
     "en": "{name}: {n}/5 hearts",
     "es": "{name}: {n}/5 corazones"
   },
+  "CLOCK": {
+    "voice": "",
+    "en": "Time left: {n} s",
+    "es": "Tiempo restante: {n} s"
+  },
   "CORRECT": {
     "voice": "",
     "en": "Correct",
