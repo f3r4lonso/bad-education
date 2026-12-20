@@ -249,6 +249,19 @@ Los puntos suspensivos marcan una pausa dentro de la misma intervención.
 
 *V.10 sobre negro, bajo el título. Pasar a resultados de victoria.*
 
+## TO · Time's up / Se acabó el tiempo
+
+*Se agota el reloj de la pregunta (dos minutos). Sin vidas perdidas ni corrección: la campana suena antes de la última respuesta y la escena enlaza con D.*
+
+| ID | Voz | English | Español |
+|---|---|---|---|
+| TO.01 | FX | [A bell rings. Too early.] | [Suena la campana. Demasiado pronto.] |
+| TO.02 | A | Wait. I haven't answered yet. | Espera. Todavía no he contestado. |
+| TO.03 | S | The time is mine, Andrin. | El tiempo es mío, Andrin. |
+| TO.04 | N | Behind the door, someone counts the seconds out loud. | Detrás de la puerta, alguien cuenta los segundos en voz alta. |
+| TO.05 | A | That's my voice. | Esa es mi voz. |
+| TO.06 | S | Pencils down. See me after class. | Lápices fuera. Ven a verme después de clase. |
+
 ## D · 8:17 PM / 20:17
 
 *Montar el cuaderno y el lápiz sobre el pupitre. El texto se superpone en el idioma activo. Tras D.06, usar exactamente el plano y el sonido de la apertura.*
