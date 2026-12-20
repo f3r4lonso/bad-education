@@ -1,6 +1,10 @@
 # Bad Education · Pizarra y escenas de respuesta
 
-Diseño de segunda versión para revisar. Siguen vigentes [las reglas](../../design.md), [los diálogos](../../script.md) y [las preguntas](../../questions.md). Conservar las partidas de la primera versión.
+Diseño de segunda versión para revisar. Siguen vigentes [las reglas](../../design.md) y [los diálogos](../../script.md) salvo los cambios siguientes. Conservar las partidas de la primera versión con su banco y rotación originales hasta que terminen.
+
+## Examen para 10 años
+
+[Banco propuesto de 60 preguntas](../../questions-age10.md). Cada partida nueva sortea una materia inicial y rota por Matemáticas, Física, Química y Ciencias Naturales, sin repetir preguntas. Presentar cada materia al aparecer por primera vez. Para Naturales, Steiner dice «Natural Sciences. Observe before you answer.» / «Ciencias Naturales. Observa antes de responder». Los tres niveles durante las rondas 1–2, 3–4 y 5–9 corresponden a aplicar, relacionar y razonar, todos para 10 años. La corrección explica el método. Mostrar las opciones verbales en un solo idioma y conservar el índice al traducir.
 
 ## Decisión visual
 
@@ -16,7 +20,7 @@ El jugador eligió B, con Steiner a la derecha, visible mientras se piensa la re
  [ C   4 s             ] [ D   5 s             ]
 ```
 
-Propuesta: pizarra verde con marco de madera a la izquierda (68 % del plano), tiza amarilla para la materia y marfil para el texto. Mantener pausa accesible. En vertical, permitir que crezca la pizarra y mostrar a Steiner de busto al costado del encabezado, dejando todo el ancho para leer debajo. Texto real, mínimo 16 px, símbolos matemáticos con fuente de respaldo, botones de al menos 44 px. Validar las 45 preguntas en ambos idiomas a 360 × 640 y 1280 × 720.
+Propuesta: pizarra verde con marco de madera a la izquierda (68 % del plano), tiza amarilla para la materia y marfil para el texto. Mantener pausa accesible. En vertical, permitir que crezca la pizarra y mostrar a Steiner de busto al costado del encabezado, dejando todo el ancho para leer debajo. Texto real, mínimo 16 px, símbolos matemáticos con fuente de respaldo, botones de al menos 44 px. Validar las 60 preguntas en ambos idiomas a 360 × 640 y 1280 × 720.
 
 Steiner empieza sereno; tras dos aciertos frunce el ceño y tras cuatro pierde la compostura. Su actitud depende de los aciertos acumulados. Al corregir un fallo, mantener la pregunta y marcar la elección con una cruz y la correcta con una marca de verificación; mostrar también solución y explicación en el idioma activo.
 

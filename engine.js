@@ -1,17 +1,44 @@
 globalThis.Exam = (() => {
   const scene = (name) =>
     Object.keys(Story).filter((id) => id.startsWith(name + "."));
+  const bank = (version) =>
+    version === 1 ? globalThis.LegacyQuestions : Questions;
+  const subjects = (version) => (version === 1 ? "MPC" : "MPCN");
+  function groupAt(version, start, i) {
+    const cycle = subjects(version);
+    return cycle[(start + i) % cycle.length] + "112233333"[i];
+  }
+  function validDeck(version, deck) {
+    if (
+      ![1, 2].includes(version) ||
+      !Array.isArray(deck) ||
+      deck.length !== 9 ||
+      new Set(deck).size !== 9
+    )
+      return false;
+    const start = subjects(version).indexOf(deck[0]?.[0]);
+    return (
+      start >= 0 &&
+      deck.every(
+        (k, i) =>
+          typeof k === "string" &&
+          k.startsWith(groupAt(version, start, i)) &&
+          Object.hasOwn(bank(version), k),
+      )
+    );
+  }
   function newGame(random = Math.random) {
-    const start = Math.floor(random() * 3);
+    const start = Math.floor(random() * 4);
     const deck = [];
     for (let i = 0; i < 9; i++) {
-      const group = "MPC"[(start + i) % 3] + "112233333"[i];
+      const group = groupAt(2, start, i);
       const candidates = Object.keys(Questions).filter(
         (k) => k.startsWith(group) && !deck.includes(k),
       );
       deck.push(candidates[Math.floor(random() * candidates.length)]);
     }
     return advance({
+      version: 2,
       deck,
       a: 0,
       f: 0,
@@ -29,7 +56,10 @@ globalThis.Exam = (() => {
       return advance({
         ...s,
         choice: null,
-        queue: n < 3 ? ["Q." + s.deck[n][0], "question"] : ["question"],
+        queue:
+          n < subjects(s.version).length
+            ? ["Q." + s.deck[n][0], "question"]
+            : ["question"],
       });
     }
     if (!Story[id] && !["question", "correction", "result"].includes(id))
@@ -47,7 +77,7 @@ globalThis.Exam = (() => {
     if (action === "next" && ["story", "correction"].includes(s.phase))
       return advance(s);
     if (s.phase !== "question" || ![0, 1, 2, 3].includes(action)) return s;
-    const ok = Questions[s.deck[s.a + s.f]].key === action;
+    const ok = bank(s.version)[s.deck[s.a + s.f]].key === action;
     const a = s.a + Number(ok),
       f = s.f + Number(!ok),
       streak = ok ? s.streak + 1 : 0;
@@ -70,5 +100,5 @@ globalThis.Exam = (() => {
   function score(s) {
     return 100 * s.a + s.bonus + (s.a === 5 ? 25 * (5 - s.f) : 0);
   }
-  return { newGame, step, score };
+  return { newGame, step, score, bank, validDeck };
 })();

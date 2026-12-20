@@ -2,24 +2,34 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import "../story.js";
 import "../questions.js";
+import "../legacyquestions.js";
 import "../engine.js";
 const { newGame, step, score } = globalThis.Exam;
 test("complete bilingual data", () => {
-  assert.equal(Object.keys(Story).length, 175);
-  assert.equal(Object.keys(Questions).length, 45);
+  assert.equal(Object.keys(Story).length, 177);
+  assert.equal(Object.keys(Questions).length, 60);
+  assert.equal(Object.keys(Exam.bank(1)).length, 45);
+  for (const m of "MPCN")
+    for (const level of "123")
+      assert.equal(
+        Object.keys(Questions).filter((k) => k.startsWith(m + level)).length,
+        5,
+      );
   for (const q of Object.values(Questions)) {
     assert.equal(new Set(q.options).size, 4);
     assert.ok(q.options[q.key] && q.en && q.es && q.why.en && q.why.es);
   }
 });
 test("rotating nine unique questions, all levels", () => {
-  for (const seed of [0, 0.45, 0.89]) {
+  for (const seed of [0, 0.35, 0.6, 0.89]) {
     const { deck } = newGame(() => seed);
     assert.equal(new Set(deck).size, 9);
     assert.equal(deck.map((k) => k[1]).join(""), "112233333");
     assert.equal(
       deck.map((k) => k[0]).join(""),
-      ["MPC", "PCM", "CMP"][Math.floor(seed * 3)].repeat(3),
+      ["MPCNMPCNM", "PCNMPCNMP", "CNMPCNMPC", "NMPCNMPCN"][
+        Math.floor(seed * 4)
+      ],
     );
   }
 });

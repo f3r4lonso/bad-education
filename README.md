@@ -20,7 +20,7 @@ The images under `docs/art/reference` are used at runtime. Do not delete them.
 The [art overview](docs/art/overview.jpg) shows the 26 distinct source images.
 
 - [Final script / Guion definitivo](docs/script.md): dialogue, sound captions, both endings and interface text in English and Spanish.
-- [Exam / Examen](docs/questions.md): 45 bilingual questions with answers and explanations.
+- [Exam / Examen](docs/questions-age10.md): 60 bilingual challenges for age 10 in maths, physics, chemistry and natural sciences. Start a new game to use this bank. Older saves finish with the [original questions](docs/questions.md).
 - [Design / Diseño](docs/design.md): rules, language selection, scene order and art direction.
 - `docs/art/reference-prompts.md`: original reference prompts. For current continuity, follow the design.
 - `docs/art/reference/`: source art, including alternate shots.

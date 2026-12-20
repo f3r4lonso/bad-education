@@ -1,678 +1,903 @@
-// Generated from docs/questions.md by tools/export.mjs
+// Generated from docs/questions-age10.md by tools/export.mjs
 globalThis.Questions = {
   "M1-1": {
-    "en": "A cake costs 24 francs after a 20% discount. Original price in francs?",
-    "es": "Un pastel cuesta 24 francos tras un descuento del 20 %. ¿Precio original en francos?",
+    "en": "There are 6 boxes of 8 pencils. Andrin gives away 13 pencils. How many are left?",
+    "es": "Hay 6 cajas de 8 lápices. Andrin regala 13 lápices. ¿Cuántos quedan?",
     "options": [
-      "28",
-      "30",
-      "32",
-      "36"
+      "34",
+      "35",
+      "41",
+      "48"
     ],
     "key": 1,
     "why": {
-      "en": "The 24 francs cover four fifths of the price. Each fifth is 6.",
-      "es": "Los 24 francos cubren cuatro quintos del precio. Cada quinto vale 6."
+      "en": "Six boxes hold 48 pencils. Take away 13 to get 35.",
+      "es": "Las seis cajas tienen 48 lápices. Al restar 13 quedan 35."
     }
   },
   "M1-2": {
-    "en": "If 3(x − 2) = x + 8, what is x?",
-    "es": "Si 3(x − 2) = x + 8, ¿cuánto vale x?",
+    "en": "A quarter of 36 books are missing. How many are still on the shelf?",
+    "es": "Falta una cuarta parte de los 36 libros. ¿Cuántos quedan en el estante?",
     "options": [
-      "1",
-      "4",
-      "5",
-      "7"
+      "9",
+      "18",
+      "24",
+      "27"
     ],
     "key": 3,
     "why": {
-      "en": "Expand to get 3x − 6 = x + 8, so 2x = 14.",
-      "es": "Al desarrollar queda 3x − 6 = x + 8, así que 2x = 14."
+      "en": "One quarter is 9. There are 36 − 9 = 27 left.",
+      "es": "Un cuarto de 36 es 9. Quedan 36 − 9 = 27."
     }
   },
   "M1-3": {
-    "en": "A rectangle has a 13 cm diagonal and a 5 cm side. What is its area?",
-    "es": "Un rectángulo tiene una diagonal de 13 cm y un lado de 5 cm. ¿Cuál es su área?",
+    "en": "A rectangular desk is 90 cm long and 50 cm wide. How long is its entire edge?",
+    "es": "Un pupitre rectangular mide 90 cm de largo y 50 cm de ancho. ¿Cuánto mide todo su borde?",
     "options": [
-      "60 cm²",
-      "65 cm²",
-      "30 cm²",
-      "40 cm²"
+      "280 cm",
+      "140 cm",
+      "230 cm",
+      "450 cm"
     ],
     "key": 0,
     "why": {
-      "en": "The other side measures √(13² − 5²) = 12 cm. Multiply by 5 cm.",
-      "es": "El otro lado mide √(13² − 5²) = 12 cm. Multiplica por 5 cm."
+      "en": "Count both long sides and both short ones: 90 + 90 + 50 + 50.",
+      "es": "Suma los dos lados largos y los dos cortos: 90 + 90 + 50 + 50."
     }
   },
   "M1-4": {
-    "en": "Five scores average 14. Remove a score of 18. What is the new mean?",
-    "es": "Cinco notas tienen una media de 14. Si quitas un 18, ¿cuál es la nueva media?",
+    "en": "The bell rings at 10:48. Break lasts 25 minutes. When does class start?",
+    "es": "La campana suena a las 10:48. El recreo dura 25 minutos. ¿A qué hora empieza la clase?",
     "options": [
-      "10",
-      "12",
-      "13",
-      "16"
+      "11:03",
+      "11:23",
+      "11:13",
+      "10:73"
     ],
     "key": 2,
     "why": {
-      "en": "The four scores left total 5 × 14 − 18 = 52. Divide by 4.",
-      "es": "Las cuatro notas restantes suman 5 × 14 − 18 = 52. Divide entre 4."
+      "en": "It takes 12 minutes to reach 11:00. Add the other 13.",
+      "es": "Faltan 12 minutos para las 11:00. Suma los otros 13."
     }
   },
   "M1-5": {
-    "en": "Two fair six-sided dice roll independently. What is the probability of a sum of 9?",
-    "es": "Lanzas dos dados equilibrados de seis caras de forma independiente. ¿Qué probabilidad hay de sumar 9?",
+    "en": "Which fraction is closest to one whole?",
+    "es": "¿Qué fracción está más cerca de la unidad?",
     "options": [
-      "1/12",
-      "1/9",
-      "1/6",
-      "1/4"
+      "3/4",
+      "7/8",
+      "2/3",
+      "1/2"
     ],
     "key": 1,
     "why": {
-      "en": "Four of 36 pairs work: (3,6), (4,5), (5,4), (6,3).",
-      "es": "Sirven cuatro de 36 pares: (3,6), (4,5), (5,4), (6,3)."
+      "en": "Only one eighth is missing. The other gaps are larger.",
+      "es": "Solo falta un octavo. A las demás les falta más."
     }
   },
   "M2-1": {
-    "en": "What is the smaller root of 2x² − 5x − 3 = 0?",
-    "es": "¿Cuál es la raíz menor de 2x² − 5x − 3 = 0?",
+    "en": "A notebook costs 4 francs. You buy three and pay with 20 francs. Your change?",
+    "es": "Un cuaderno cuesta 4 francos. Compras tres y pagas con 20. ¿Cuánto te devuelven?",
     "options": [
-      "−1/2",
-      "−3",
-      "1/2",
-      "3"
+      "8",
+      "12",
+      "16",
+      "7"
     ],
     "key": 0,
     "why": {
-      "en": "Factoring gives (2x + 1)(x − 3) = 0. The roots are −1/2 and 3.",
-      "es": "Al factorizar queda (2x + 1)(x − 3) = 0. Las raíces son −1/2 y 3."
+      "en": "Three cost 12 francs. Subtract 12 from 20.",
+      "es": "Tres cuestan 12 francos. Resta 12 de 20."
     }
   },
   "M2-2": {
-    "en": "If log₂(x) + log₂(x − 2) = 3, what is x?",
-    "es": "Si log₂(x) + log₂(x − 2) = 3, ¿cuánto vale x?",
+    "en": "53 students need lifts. Each van seats 8 students. How many vans are needed?",
+    "es": "Hay que transportar a 53 alumnos. En cada furgoneta caben 8. ¿Cuántas hacen falta?",
     "options": [
-      "−2",
-      "3",
-      "4",
+      "5",
+      "6",
+      "7",
       "8"
     ],
     "key": 2,
     "why": {
-      "en": "The product x(x − 2) is 8. Only 4 meets the condition x > 2.",
-      "es": "El producto x(x − 2) vale 8. Solo 4 cumple la condición x > 2."
+      "en": "Six vans carry 48 students. The last five need another van.",
+      "es": "Seis llevan a 48 alumnos. Los cinco restantes necesitan otra."
     }
   },
   "M2-3": {
-    "en": "If sin θ = 3/5 and 90° < θ < 180°, what is tan θ?",
-    "es": "Si sen θ = 3/5 y 90° < θ < 180°, ¿cuánto vale tan θ?",
+    "en": "I double a number, add 7 and get 41. What was my number?",
+    "es": "Pienso un número, lo duplico y le sumo 7. Obtengo 41. ¿Qué número pensé?",
     "options": [
-      "3/4",
-      "4/3",
-      "−4/3",
-      "−3/4"
+      "24",
+      "34",
+      "16",
+      "17"
     ],
     "key": 3,
     "why": {
-      "en": "In quadrant II, cos θ = −4/5. Divide sine by cosine.",
-      "es": "En el segundo cuadrante, cos θ = −4/5. Divide el seno entre el coseno."
+      "en": "Work backwards: 41 − 7 = 34, then halve 34.",
+      "es": "Ve hacia atrás: 41 − 7 = 34. La mitad de 34 es 17."
     }
   },
   "M2-4": {
-    "en": "What is the slope of the tangent to y = x³ − 4x at x = 2?",
-    "es": "¿Qué pendiente tiene la tangente a y = x³ − 4x en x = 2?",
+    "en": "A 2 m ribbon is cut into 30 cm pieces. How much is left after making as many as possible?",
+    "es": "Cortas una cinta de 2 m en trozos de 30 cm. ¿Cuánto sobra si sacas todos los trozos posibles?",
     "options": [
-      "0",
-      "8",
-      "12",
-      "16"
+      "10 cm",
+      "20 cm",
+      "30 cm",
+      "40 cm"
     ],
     "key": 1,
     "why": {
-      "en": "The derivative is 3x² − 4. At 2 it gives 12 − 4.",
-      "es": "La derivada es 3x² − 4. En 2 da 12 − 4."
+      "en": "Two metres is 200 cm. Six pieces use 180 cm.",
+      "es": "Dos metros son 200 cm. Seis trozos ocupan 180 cm."
     }
   },
   "M2-5": {
-    "en": "How many groups of 3 can you choose from 8 students?",
-    "es": "¿Cuántos grupos distintos de 3 puedes formar con 8 alumnos?",
+    "en": "The jumps grow by 2 each time: 3, 5, 9, 15, 23. What comes next?",
+    "es": "Los saltos aumentan de 2 en 2: 3, 5, 9, 15, 23. ¿Qué número sigue?",
     "options": [
-      "24",
-      "48",
-      "56",
-      "336"
+      "31",
+      "32",
+      "33",
+      "35"
     ],
     "key": 2,
     "why": {
-      "en": "Order does not matter, so divide 8 × 7 × 6 by 3!",
-      "es": "El orden no importa, así que divide 8 × 7 × 6 entre 3!"
+      "en": "The jumps are 2, 4, 6, 8, then 10. Add 10 to 23.",
+      "es": "Los saltos son 2, 4, 6, 8 y luego 10. Suma 10 a 23."
     }
   },
   "M3-1": {
-    "en": "What is the coefficient of x⁴ in the Maclaurin series of cos(2x)?",
-    "es": "¿Cuál es el coeficiente de x⁴ en la serie de Maclaurin de cos(2x)?",
+    "en": "A clock takes 6 seconds to strike four times. How long for seven strikes at the same rhythm?",
+    "es": "Un reloj tarda 6 segundos desde la primera hasta la cuarta campanada. ¿Cuánto tarda en dar siete al mismo ritmo?",
     "options": [
-      "−2/3",
-      "1/24",
-      "1/3",
-      "2/3"
+      "9 s",
+      "14 s",
+      "10 s",
+      "12 s"
     ],
     "key": 3,
     "why": {
-      "en": "The fourth-degree term is (2x)⁴/4! = 16x⁴/24.",
-      "es": "El término de cuarto grado es (2x)⁴/4! = 16x⁴/24."
+      "en": "Four strikes have three gaps of 2 seconds. Seven strikes have six gaps.",
+      "es": "Entre cuatro campanadas hay tres pausas de 2 segundos. Entre siete hay seis."
     }
   },
   "M3-2": {
-    "en": "A 2 × 2 matrix has trace 7 and determinant 10. Its larger eigenvalue?",
-    "es": "Una matriz de 2 × 2 tiene traza 7 y determinante 10. ¿Su mayor valor propio?",
+    "en": "Two hens and some rabbits have 20 legs altogether. How many animals are there?",
+    "es": "Dos gallinas y varios conejos suman 20 patas. ¿Cuántos animales hay en total?",
     "options": [
-      "2",
-      "5",
+      "4",
+      "6",
       "7",
-      "10"
+      "8"
     ],
     "key": 1,
     "why": {
-      "en": "The eigenvalues add to 7 and multiply to 10, so they are 2 and 5.",
-      "es": "Los valores propios suman 7 y su producto es 10, así que son 2 y 5."
+      "en": "The hens have 4 legs. The remaining 16 belong to 4 rabbits. Count the hens too!",
+      "es": "Las gallinas suman 4 patas. Las otras 16 son de 4 conejos. ¡Cuenta también las gallinas!"
     }
   },
   "M3-3": {
-    "en": "What is ∫₀¹ x ln(x) dx?",
-    "es": "¿Cuánto vale ∫₀¹ x ln(x) dx?",
+    "en": "A square and a rectangle have the same perimeter. The square has 6 cm sides. The rectangle is 8 cm long. How wide is it?",
+    "es": "Un cuadrado de lado 6 cm y un rectángulo tienen igual perímetro. El rectángulo mide 8 cm de largo. ¿Cuánto mide de ancho?",
     "options": [
-      "−1",
-      "−1/2",
-      "−1/4",
-      "1/4"
+      "4 cm",
+      "5 cm",
+      "6 cm",
+      "8 cm"
     ],
-    "key": 2,
+    "key": 0,
     "why": {
-      "en": "Integration by parts leaves −∫₀¹ x/2 dx since x² ln(x) tends to 0 at 0.",
-      "es": "Al integrar por partes queda −∫₀¹ x/2 dx porque x² ln(x) tiende a 0 en 0."
+      "en": "The perimeter is 24 cm. The two long sides use 16 cm. Split the other 8 equally.",
+      "es": "El perímetro es 24 cm. Los lados largos suman 16 cm. Reparte los otros 8 entre dos."
     }
   },
   "M3-4": {
-    "en": "If y′ + 2y = 6 and y(0) = 1, what is y(ln 2)?",
-    "es": "Si y′ + 2y = 6 e y(0) = 1, ¿cuánto vale y(ln 2)?",
+    "en": "A book has pages numbered 1 to 30. How many times does the digit 2 appear?",
+    "es": "Un libro tiene páginas numeradas del 1 al 30. ¿Cuántas veces aparece la cifra 2?",
     "options": [
-      "5/2",
-      "2",
-      "3",
-      "7/2"
-    ],
-    "key": 0,
-    "why": {
-      "en": "The solution is y = 3 − 2e⁻²ˣ. At ln 2 the exponential is 1/4.",
-      "es": "La solución es y = 3 − 2e⁻²ˣ. En ln 2 la exponencial vale 1/4."
-    }
-  },
-  "M3-5": {
-    "en": "For f(x,y) = x²y + y³, what is the gradient at (2,1)?",
-    "es": "Para f(x,y) = x²y + y³, ¿cuál es el gradiente en (2,1)?",
-    "options": [
-      "(4,3)",
-      "(2,7)",
-      "(7,4)",
-      "(4,7)"
-    ],
-    "key": 3,
-    "why": {
-      "en": "The partial derivatives are 2xy and x² + 3y², in that order.",
-      "es": "Las derivadas parciales son 2xy y x² + 3y², en ese orden."
-    }
-  },
-  "P1-1": {
-    "en": "A 2 kg cart accelerates at 3 m/s². What is the net force magnitude?",
-    "es": "Un carro de 2 kg acelera a 3 m/s². ¿Cuál es el módulo de la fuerza neta?",
-    "options": [
-      "1.5 N",
-      "5 N",
-      "6 N",
-      "9 N"
+      "10",
+      "12",
+      "13",
+      "14"
     ],
     "key": 2,
     "why": {
-      "en": "Multiply mass by acceleration: 2 × 3 = 6.",
-      "es": "Multiplica la masa por la aceleración: 2 × 3 = 6."
+      "en": "Ten times in the tens place and three in the ones place: 2, 12, 22.",
+      "es": "Aparece diez veces en las decenas y tres en las unidades: 2, 12 y 22."
     }
   },
-  "P1-2": {
-    "en": "A bell rings 680 m away. At 340 m/s, how long does the sound take to reach you?",
-    "es": "Suena una campana a 680 m. A 340 m/s, ¿cuánto tarda el sonido en llegarte?",
+  "M3-5": {
+    "en": "A tank is half full. Adding 6 litres makes it three quarters full. How much does it hold when full?",
+    "es": "Un depósito está a la mitad. Al añadir 6 litros se llena hasta tres cuartos. ¿Cuántos litros caben en total?",
     "options": [
-      "2 s",
-      "0.5 s",
-      "4 s",
-      "20 s"
-    ],
-    "key": 0,
-    "why": {
-      "en": "Divide the distance by the speed: 680/340 = 2.",
-      "es": "Divide la distancia entre la rapidez: 680/340 = 2."
-    }
-  },
-  "P1-3": {
-    "en": "A 540 g block has a volume of 200 cm³. What is its density in g/cm³?",
-    "es": "Un bloque de 540 g ocupa 200 cm³. ¿Cuál es su densidad en g/cm³?",
-    "options": [
-      "0.37",
-      "1.7",
-      "2.4",
-      "2.7"
+      "12 L",
+      "18 L",
+      "30 L",
+      "24 L"
     ],
     "key": 3,
     "why": {
-      "en": "Density is mass divided by volume: 540/200 = 2.7.",
-      "es": "La densidad es la masa entre el volumen: 540/200 = 2,7."
+      "en": "From half to three quarters is one quarter. Four lots of 6 make 24.",
+      "es": "De la mitad a tres cuartos hay un cuarto. Cuatro veces 6 son 24."
     }
   },
-  "P1-4": {
-    "en": "How much gravitational potential energy does a 3 kg bag gain when lifted 2 m? Use g = 10 m/s².",
-    "es": "¿Cuánta energía potencial gravitatoria gana una mochila de 3 kg al subir 2 m? Usa g = 10 m/s².",
+  "P1-1": {
+    "en": "You see lightning before you hear thunder. What travels faster through air?",
+    "es": "Ves el relámpago antes de oír el trueno. ¿Qué viaja más rápido por el aire?",
     "options": [
-      "15 J",
-      "60 J",
-      "30 J",
-      "6 J"
+      "Sound / El sonido",
+      "Wind / El viento",
+      "Light / La luz",
+      "Rain / La lluvia"
     ],
-    "key": 1,
+    "key": 2,
     "why": {
-      "en": "Multiply the weight of 30 N by the 2 m rise.",
-      "es": "Multiplica el peso de 30 N por los 2 m de subida."
+      "en": "Light reaches you much sooner than sound from the same flash.",
+      "es": "La luz del relámpago llega mucho antes que su sonido."
     }
   },
-  "P1-5": {
-    "en": "A lamp draws 2 A at 12 V. How much energy does it use in 5 s?",
-    "es": "Una lámpara consume 2 A a 12 V. ¿Cuánta energía usa en 5 s?",
+  "P1-2": {
+    "en": "Where should you push a door to open it with the least effort, pushing straight against it?",
+    "es": "Si empujas de frente una puerta, ¿dónde necesitas menos fuerza para abrirla?",
     "options": [
-      "120 J",
-      "24 J",
-      "60 J",
-      "30 J"
+      "By the handle / En el pomo",
+      "By the hinges / En las bisagras",
+      "In the middle / En el centro",
+      "Anywhere / Da igual"
     ],
     "key": 0,
     "why": {
-      "en": "Power is 12 × 2 = 24 W. Multiply by 5 s.",
-      "es": "La potencia es 12 × 2 = 24 W. Multiplica por 5 s."
+      "en": "The handle is far from the hinges, so the same push turns the door more easily.",
+      "es": "El pomo está lejos de las bisagras. Allí el mismo empujón hace girar mejor la puerta."
+    }
+  },
+  "P1-3": {
+    "en": "Which object can a classroom magnet pull towards it?",
+    "es": "¿Qué objeto puede atraer un imán escolar?",
+    "options": [
+      "Glass bead / Canica de vidrio",
+      "Copper coin / Moneda de cobre",
+      "Wooden peg / Pinza de madera",
+      "Iron nail / Clavo de hierro"
+    ],
+    "key": 3,
+    "why": {
+      "en": "Iron responds strongly to a magnet. Copper does not.",
+      "es": "El hierro es atraído con fuerza por el imán. El cobre no."
+    }
+  },
+  "P1-4": {
+    "en": "A ball rolls down a ramp and onto a level floor. What gradually slows it down?",
+    "es": "Una pelota baja por una rampa y rueda por un suelo plano. ¿Qué hace que se frene poco a poco?",
+    "options": [
+      "Its colour / Su color",
+      "Friction and air / Rozamiento y aire",
+      "Its shadow / Su sombra",
+      "Light / La luz"
+    ],
+    "key": 1,
+    "why": {
+      "en": "The floor and air resist the ball's motion.",
+      "es": "El contacto con el suelo y el aire se oponen al movimiento."
+    }
+  },
+  "P1-5": {
+    "en": "A torch shines on a book in front of a wall. Move only the book closer to the torch. What happens to its shadow?",
+    "es": "Una linterna proyecta la sombra de un libro en la pared. Acercas solo el libro a la linterna. ¿Qué pasa con la sombra?",
+    "options": [
+      "It grows / Crece",
+      "It shrinks / Se reduce",
+      "It vanishes / Desaparece",
+      "It stays the same / No cambia"
+    ],
+    "key": 0,
+    "why": {
+      "en": "Near the torch the book blocks a wider spread of rays.",
+      "es": "Cerca de la linterna, el libro bloquea un abanico más amplio de rayos."
     }
   },
   "P2-1": {
-    "en": "A ball goes straight up at 20 m/s. How high does it rise without drag? Use g = 10 m/s².",
-    "es": "Una pelota sale verticalmente hacia arriba a 20 m/s. Sin rozamiento, ¿cuánto sube? Usa g = 10 m/s².",
+    "en": "A toy train covers 12 metres in 3 seconds at steady speed. How far in 5 seconds?",
+    "es": "Un tren de juguete recorre 12 metros en 3 segundos a velocidad constante. ¿Cuánto recorre en 5 segundos?",
     "options": [
-      "2 m",
-      "10 m",
-      "40 m",
+      "15 m",
+      "17 m",
+      "24 m",
       "20 m"
     ],
     "key": 3,
     "why": {
-      "en": "At the top the speed is zero, so the rise is 20²/(2 × 10) m.",
-      "es": "En la cima la rapidez es cero, así que la subida es 20²/(2 × 10) m."
+      "en": "It travels 4 metres each second. Five times 4 is 20.",
+      "es": "Recorre 4 metros por segundo. Cinco veces 4 son 20."
     }
   },
   "P2-2": {
-    "en": "A 2 kg cart moving at 6 m/s sticks to a stationary 4 kg cart. Final speed with no external impulse?",
-    "es": "Un carro de 2 kg a 6 m/s se pega a otro de 4 kg en reposo. Sin impulso externo, ¿rapidez final?",
+    "en": "A metal spoon and a wooden spoon have been in the same room all night. Why does the metal feel colder?",
+    "es": "Dos cucharas, una de madera y otra de metal, pasan la noche en la misma sala. ¿Por qué la de metal se siente más fría?",
     "options": [
-      "1 m/s",
-      "2 m/s",
-      "3 m/s",
-      "4 m/s"
+      "It makes cold / Crea frío",
+      "It draws heat faster / Absorbe calor más rápido",
+      "It weighs more / Pesa más",
+      "It reflects light / Refleja luz"
     ],
     "key": 1,
     "why": {
-      "en": "The total momentum stays at 12 kg·m/s. Divide by the combined 6 kg.",
-      "es": "El momento lineal total sigue siendo 12 kg·m/s. Divide entre los 6 kg del conjunto."
+      "en": "Both are at room temperature. Metal carries heat away from your warm hand faster.",
+      "es": "Ambas están a temperatura ambiente. El metal aleja el calor de tu mano más rápido."
     }
   },
   "P2-3": {
-    "en": "What is the equivalent resistance of 6 Ω and 3 Ω in parallel?",
-    "es": "¿Cuál es la resistencia equivalente de 6 Ω y 3 Ω en paralelo?",
+    "en": "Two bulbs share one loop with a battery. One bulb is removed. How many stay lit?",
+    "es": "Dos bombillas y una pila forman un solo camino cerrado. Quitas una bombilla. ¿Cuántas quedan encendidas?",
     "options": [
-      "9 Ω",
-      "3 Ω",
-      "2 Ω",
-      "4.5 Ω"
+      "1",
+      "2",
+      "0",
+      "It depends on colour / Depende del color"
     ],
     "key": 2,
     "why": {
-      "en": "Add reciprocals: 1/R = 1/6 + 1/3 = 1/2 in Ω⁻¹.",
-      "es": "Suma los inversos: 1/R = 1/6 + 1/3 = 1/2 en Ω⁻¹."
+      "en": "Removing one bulb breaks the only path for the electric current.",
+      "es": "Al quitar una bombilla se interrumpe el único camino de la corriente."
     }
   },
   "P2-4": {
-    "en": "At small angles, what happens to a simple pendulum’s period T if its length quadruples at fixed g?",
-    "es": "Para ángulos pequeños y g constante, ¿qué período tendrá un péndulo simple de período T si se cuadruplica su longitud?",
+    "en": "Two identical pendulums start together. You shorten one string. Which swings back and forth more times in a minute?",
+    "es": "Dos péndulos iguales empiezan juntos. Acortas una cuerda. ¿Cuál hace más viajes de ida y vuelta en un minuto?",
     "options": [
-      "2T",
-      "4T",
-      "T/2",
-      "T"
+      "Shorter / El corto",
+      "Longer / El largo",
+      "Both equally / Los dos igual",
+      "Neither / Ninguno"
     ],
     "key": 0,
     "why": {
-      "en": "The period scales with the square root of length, and √4 = 2.",
-      "es": "El período es proporcional a la raíz cuadrada de la longitud y √4 = 2."
+      "en": "A shorter pendulum takes less time to complete each small swing.",
+      "es": "Un péndulo más corto tarda menos en completar cada oscilación pequeña."
     }
   },
   "P2-5": {
-    "en": "An object is 30 cm from a thin converging lens of focal length 10 cm. How far is the image from the lens?",
-    "es": "Un objeto está a 30 cm de una lente delgada convergente de distancia focal 10 cm. ¿A qué distancia de la lente se forma la imagen?",
+    "en": "You tighten a guitar string without changing its length. How does the note change?",
+    "es": "Tensas más una cuerda de guitarra sin cambiar su longitud. ¿Cómo cambia la nota?",
     "options": [
-      "5 cm",
-      "10 cm",
-      "20 cm",
-      "15 cm"
+      "Lower / Más grave",
+      "Silent / Deja de sonar",
+      "Unchanged / No cambia",
+      "Higher / Más aguda"
     ],
     "key": 3,
     "why": {
-      "en": "The inverse image distance is 1/10 − 1/30 = 1/15 in cm⁻¹.",
-      "es": "El inverso de la distancia de imagen es 1/10 − 1/30 = 1/15 en cm⁻¹."
+      "en": "A tighter string vibrates more times per second.",
+      "es": "Una cuerda más tensa vibra más veces por segundo."
     }
   },
   "P3-1": {
-    "en": "A uniform solid disk rolls without slipping. What fraction of its kinetic energy is rotation about its center?",
-    "es": "Un disco macizo uniforme rueda sin deslizar. ¿Qué fracción de su energía cinética corresponde al giro sobre su centro?",
+    "en": "Sound travels 340 metres in a second. You hear your echo after 2 seconds. How far away is the cliff?",
+    "es": "El sonido recorre 340 metros por segundo. Oyes tu eco 2 segundos después. ¿A qué distancia está la pared de roca?",
     "options": [
-      "1/4",
-      "1/3",
-      "1/2",
-      "2/3"
+      "170 m",
+      "340 m",
+      "680 m",
+      "1 020 m"
     ],
     "key": 1,
     "why": {
-      "en": "With I = mR²/2 and ω = v/R, rotation contributes mv²/4 out of 3mv²/4.",
-      "es": "Con I = mR²/2 y ω = v/R, el giro aporta mv²/4 de un total de 3mv²/4."
+      "en": "Sound travels 680 metres there and back. The cliff is halfway.",
+      "es": "El sonido recorre 680 metros entre ida y vuelta. La pared está a la mitad."
     }
   },
   "P3-2": {
-    "en": "A charged capacitor discharges through a resistor. What fraction of its initial energy remains at t = RC?",
-    "es": "Un condensador cargado se descarga por una resistencia. ¿Qué fracción de su energía inicial conserva en t = RC?",
+    "en": "A 20 kg child sits 3 metres from the middle of a balanced seesaw. Where should a 30 kg child sit on the other side?",
+    "es": "Un niño de 20 kg se sienta a 3 metros del centro de un balancín. ¿A qué distancia debe sentarse otro de 30 kg para equilibrarlo?",
     "options": [
-      "e⁻¹",
-      "1/2",
-      "e⁻²",
-      "1 − e⁻¹"
+      "1 m",
+      "3 m",
+      "2 m",
+      "4 m"
     ],
     "key": 2,
     "why": {
-      "en": "Voltage falls to 1/e of its initial value. Energy scales as voltage squared.",
-      "es": "La tensión cae a 1/e de su valor inicial. La energía es proporcional a la tensión al cuadrado."
+      "en": "Match weight times distance on both sides: 20 × 3 = 30 × 2.",
+      "es": "Compara masa por distancia a cada lado: 20 × 3 = 30 × 2."
     }
   },
   "P3-3": {
-    "en": "One mole of ideal gas expands reversibly at constant T from V to 3V. Work done by the gas?",
-    "es": "Un mol de gas ideal se expande reversiblemente a T constante de V a 3V. ¿Qué trabajo realiza el gas?",
+    "en": "An ice cube floats in a glass of water. When it melts, what happens to the water level?",
+    "es": "Un cubito de hielo flota en un vaso de agua. ¿Qué pasa con el nivel del agua cuando se derrite?",
     "options": [
-      "RT ln 3",
-      "2RT",
-      "−RT ln 3",
-      "3RT"
+      "It stays level / No cambia",
+      "It rises / Sube",
+      "It falls / Baja",
+      "It doubles / Se duplica"
     ],
     "key": 0,
     "why": {
-      "en": "Integrating pressure RT/V over volume gives RT times the natural log of the volume ratio.",
-      "es": "Integrar la presión RT/V respecto al volumen da RT por el logaritmo natural del cociente de volúmenes."
+      "en": "The floating cube already pushes aside as much water as it will make when it melts.",
+      "es": "Al flotar, el hielo ya desplaza tanta agua como producirá al derretirse."
     }
   },
   "P3-4": {
-    "en": "A clock moves at 0.8c relative to a lab. It ticks off 3 s. How much time passes in the lab frame?",
-    "es": "Un reloj se mueve a 0,8c respecto al laboratorio y marca un intervalo de 3 s. ¿Cuánto tiempo transcurre en el sistema del laboratorio?",
+    "en": "You release a pendulum from your nose without pushing it. You stay still. With air resistance, where does it return?",
+    "es": "Sueltas un péndulo desde tu nariz sin impulsarlo. No te mueves. Si el aire lo frena, ¿hasta dónde vuelve?",
     "options": [
-      "1.8 s",
-      "3 s",
-      "4 s",
-      "5 s"
+      "Past your nose / Más allá",
+      "Exactly to your nose / Justo a la nariz",
+      "Only to the bottom / Solo al centro",
+      "Just short / Un poco antes"
     ],
     "key": 3,
     "why": {
-      "en": "The Lorentz factor is 1/√(1 − 0.8²) = 5/3. Multiply by 3 s.",
-      "es": "El factor de Lorentz es 1/√(1 − 0,8²) = 5/3. Multiplica por 3 s."
+      "en": "Air takes away some energy, so the pendulum returns a little lower.",
+      "es": "El aire le quita algo de energía y el péndulo vuelve a una altura un poco menor."
     }
   },
   "P3-5": {
-    "en": "A particle in a 1D infinite square well has ground energy E₁. What photon energy corresponds to n = 3 → 2?",
-    "es": "Una partícula en un pozo cuadrado infinito 1D tiene energía fundamental E₁. ¿Qué energía tiene el fotón de la transición n = 3 → 2?",
+    "en": "A solid block weighs 90 g and takes up 100 cm³. Water of that volume weighs 100 g. What happens when you let go in water?",
+    "es": "Un bloque de 100 cm³ pesa 90 g. El mismo volumen de agua pesa 100 g. ¿Qué sucede al soltarlo dentro del agua?",
     "options": [
-      "E₁",
-      "5E₁",
-      "4E₁",
-      "9E₁"
+      "It sinks / Se hunde",
+      "It floats / Flota",
+      "It stays halfway / Queda a media altura",
+      "It vanishes / Desaparece"
     ],
     "key": 1,
     "why": {
-      "en": "The levels scale as n². The photon carries (9 − 4)E₁.",
-      "es": "Los niveles son proporcionales a n². El fotón se lleva (9 − 4)E₁."
+      "en": "The block weighs less than an equal volume of water, so it rises and floats.",
+      "es": "Pesa menos que el mismo volumen de agua, así que sube y flota."
     }
   },
   "C1-1": {
-    "en": "A sodium ion Na⁺ has 11 protons. How many electrons does it have?",
-    "es": "Un ion sodio Na⁺ tiene 11 protones. ¿Cuántos electrones tiene?",
+    "en": "A spoonful of salt dissolves in water. Where is the salt now?",
+    "es": "Una cucharada de sal se disuelve en agua. ¿Dónde está la sal ahora?",
     "options": [
-      "10",
-      "11",
-      "12",
-      "23"
+      "Spread through the water / Repartida en el agua",
+      "In the air / En el aire",
+      "Gone / Desapareció",
+      "Only on top / Solo arriba"
     ],
     "key": 0,
     "why": {
-      "en": "A charge of +1 means one fewer electron than protons.",
-      "es": "La carga +1 indica que hay un electrón menos que protones."
+      "en": "Salt breaks into particles too small to see, but it is still there.",
+      "es": "La sal se separa en partículas diminutas que siguen en el agua."
     }
   },
   "C1-2": {
-    "en": "How many oxygen atoms are in one formula unit of Al₂(SO₄)₃?",
-    "es": "¿Cuántos átomos de oxígeno hay en una unidad fórmula de Al₂(SO₄)₃?",
+    "en": "Which change produces a new substance?",
+    "es": "¿Qué cambio produce una sustancia nueva?",
     "options": [
-      "4",
-      "7",
-      "12",
-      "24"
+      "Melting ice / Derretir hielo",
+      "Cutting paper / Cortar papel",
+      "Rusting iron / Oxidarse el hierro",
+      "Crushing chalk / Triturar tiza"
     ],
     "key": 2,
     "why": {
-      "en": "Each of the three sulfate groups contains four oxygen atoms.",
-      "es": "Cada uno de los tres grupos sulfato contiene cuatro átomos de oxígeno."
+      "en": "Iron reacts with oxygen in damp air to form rust.",
+      "es": "El hierro reacciona con el oxígeno en presencia de humedad y forma óxido."
     }
   },
   "C1-3": {
-    "en": "Carbon-14 has atomic number 6. How many neutrons are in its nucleus?",
-    "es": "El carbono-14 tiene número atómico 6. ¿Cuántos neutrones hay en su núcleo?",
+    "en": "What forms the drops outside a cold, sealed bottle?",
+    "es": "¿De dónde salen las gotas que aparecen por fuera de una botella fría y cerrada?",
     "options": [
-      "6",
-      "8",
-      "14",
-      "20"
+      "A leak / Una fuga",
+      "Water vapour in air / Vapor del aire",
+      "Glass / El vidrio",
+      "Melted air / Aire derretido"
     ],
     "key": 1,
     "why": {
-      "en": "Subtract the 6 protons from the 14 particles in the nucleus.",
-      "es": "Resta los 6 protones de las 14 partículas del núcleo."
+      "en": "Water vapour cools against the bottle and turns into liquid.",
+      "es": "El vapor de agua del aire se enfría al tocar la botella y se vuelve líquido."
     }
   },
   "C1-4": {
-    "en": "A 150 g solution contains 12 g of sugar. What is the sugar percentage by mass?",
-    "es": "Una disolución de 150 g contiene 12 g de azúcar. ¿Cuál es el porcentaje en masa de azúcar?",
+    "en": "Which mixture can you separate with an ordinary paper filter?",
+    "es": "¿Qué mezcla puedes separar con un filtro de papel común?",
     "options": [
-      "6%",
-      "12%",
-      "18%",
-      "8%"
+      "Salt water / Agua con sal",
+      "Sugar water / Agua con azúcar",
+      "Air / Aire",
+      "Sand and water / Arena y agua"
     ],
     "key": 3,
     "why": {
-      "en": "Divide sugar mass by total mass: 12/150 = 8%.",
-      "es": "Divide la masa de azúcar entre la masa total: 12/150 = 8 %."
+      "en": "The filter traps sand grains. Dissolved salt and sugar pass through.",
+      "es": "El filtro retiene la arena. La sal y el azúcar disueltos pasan con el agua."
     }
   },
   "C1-5": {
-    "en": "Which compound contains equal numbers of positive and negative ions per formula unit?",
-    "es": "¿Qué compuesto tiene igual número de iones positivos y negativos por unidad fórmula?",
+    "en": "Each water molecule is H₂O. How many atoms are there in two water molecules?",
+    "es": "Cada molécula de agua es H₂O. ¿Cuántos átomos hay en dos moléculas de agua?",
     "options": [
-      "CaCl₂",
-      "Na₂O",
-      "MgO",
-      "Al₂O₃"
+      "2",
+      "4",
+      "6",
+      "8"
     ],
     "key": 2,
     "why": {
-      "en": "One Mg²⁺ balances one O²⁻, giving a 1:1 ratio.",
-      "es": "Un Mg²⁺ compensa a un O²⁻, en proporción 1:1."
+      "en": "Each molecule contains two hydrogen atoms and one oxygen atom. Twice three is six.",
+      "es": "Cada molécula tiene dos átomos de hidrógeno y uno de oxígeno. Dos veces tres son seis."
     }
   },
   "C2-1": {
-    "en": "How many moles of water are in 45 g? Use 18 g/mol.",
-    "es": "¿Cuántos moles de agua hay en 45 g? Usa 18 g/mol.",
+    "en": "You dissolve 12 g of sugar in 150 g of water. Nothing spills or evaporates. What is the total mass?",
+    "es": "Disuelves 12 g de azúcar en 150 g de agua. No se derrama ni se evapora nada. ¿Cuál es la masa total?",
     "options": [
-      "0.4 mol",
-      "2.5 mol",
-      "3 mol",
-      "4.5 mol"
+      "150 g",
+      "162 g",
+      "138 g",
+      "152 g"
     ],
     "key": 1,
     "why": {
-      "en": "Divide mass by molar mass: 45/18 = 2.5.",
-      "es": "Divide la masa entre la masa molar: 45/18 = 2,5."
+      "en": "Dissolving does not remove mass. Add 150 and 12.",
+      "es": "Al disolver, la masa se conserva. Suma 150 y 12."
     }
   },
   "C2-2": {
-    "en": "A solution contains 0.15 mol of glucose in a final volume of 300 mL. What is its molarity?",
-    "es": "Una disolución contiene 0,15 mol de glucosa en un volumen final de 300 mL. ¿Cuál es su molaridad?",
+    "en": "You want to recover the salt in salty water. What needs to leave the dish?",
+    "es": "Quieres recuperar la sal del agua salada. ¿Qué tiene que salir del recipiente?",
     "options": [
-      "0.05 M",
-      "0.15 M",
-      "2 M",
-      "0.5 M"
+      "Salt / La sal",
+      "Sand / La arena",
+      "Oxygen / El oxígeno",
+      "Water vapour / Vapor de agua"
     ],
     "key": 3,
     "why": {
-      "en": "Convert 300 mL to 0.300 L, then divide 0.15 mol by 0.300 L.",
-      "es": "Convierte 300 mL en 0,300 L y divide 0,15 mol entre 0,300 L."
+      "en": "Water evaporates and leaves salt crystals behind.",
+      "es": "El agua se evapora y quedan cristales de sal."
     }
   },
   "C2-3": {
-    "en": "What is the oxidation number of sulfur in SO₄²⁻?",
-    "es": "¿Cuál es el número de oxidación del azufre en SO₄²⁻?",
+    "en": "Which will dissolve faster in identical glasses of warm water with equal stirring?",
+    "es": "Con la misma cantidad de agua tibia y agitando igual, ¿qué se disuelve más rápido?",
     "options": [
-      "+6",
-      "+4",
-      "−2",
-      "+8"
+      "5 g powdered sugar / 5 g de azúcar molida",
+      "5 g sugar cube / Terrón de 5 g",
+      "Both equally / Ambos igual",
+      "Neither / Ninguno"
     ],
     "key": 0,
     "why": {
-      "en": "The four oxygens contribute −8. Sulfur must bring the sum to −2.",
-      "es": "Los cuatro oxígenos aportan −8. El azufre debe llevar la suma a −2."
+      "en": "Small grains expose more sugar to the water at once.",
+      "es": "En granos pequeños, más azúcar toca el agua al mismo tiempo."
     }
   },
   "C2-4": {
-    "en": "A solution has pH 3. How many times greater is its H⁺ activity than at pH 5?",
-    "es": "Una disolución tiene pH 3. ¿Por qué factor supera su actividad de H⁺ a la de otra de pH 5?",
+    "en": "Oil floats above water in a jar. You shake it and wait. The layers return. What does that show?",
+    "es": "En un frasco, el aceite flota sobre el agua. Agitas y esperas. Vuelven a aparecer dos capas. ¿Qué demuestra?",
     "options": [
-      "2",
-      "10",
-      "100",
-      "1000"
+      "Oil vanished / Desapareció el aceite",
+      "Water froze / Se congeló el agua",
+      "They separate / Se separan",
+      "A gas formed / Se formó gas"
     ],
     "key": 2,
     "why": {
-      "en": "Each unit down the pH scale multiplies H⁺ activity by 10.",
-      "es": "Cada unidad que baja el pH multiplica por 10 la actividad de H⁺."
+      "en": "Shaking makes tiny drops, but the oil does not dissolve in water.",
+      "es": "Al agitar se forman gotitas, pero el aceite no se disuelve en agua."
     }
   },
   "C2-5": {
-    "en": "Which molecule is nonpolar despite having polar bonds?",
-    "es": "¿Qué molécula es apolar pese a tener enlaces polares?",
+    "en": "A sealed jar holds ice and air. All the ice melts. What happens to the mass of the closed jar and its contents?",
+    "es": "Un frasco cerrado contiene hielo y aire. Se derrite todo el hielo. ¿Qué pasa con la masa del frasco y su contenido?",
     "options": [
-      "H₂O",
-      "CO₂",
-      "NH₃",
-      "HCl"
+      "It rises / Aumenta",
+      "It stays the same / Sigue igual",
+      "It falls / Disminuye",
+      "It doubles / Se duplica"
     ],
     "key": 1,
     "why": {
-      "en": "In linear CO₂, the two equal bond dipoles point in opposite directions and cancel.",
-      "es": "En el CO₂ lineal, los dos dipolos de enlace son iguales y opuestos, por lo que se anulan."
+      "en": "Water changes state, but nothing enters or leaves the jar.",
+      "es": "El agua cambia de estado, pero nada entra ni sale del frasco."
     }
   },
   "C3-1": {
-    "en": "A first-order reaction has a half-life of 4 min. What fraction of reactant remains after 12 min?",
-    "es": "Una reacción de primer orden tiene una semivida de 4 min. ¿Qué fracción de reactivo queda tras 12 min?",
+    "en": "You have sand, water and dissolved salt. How can you recover dry salt without sand?",
+    "es": "Tienes arena, agua y sal disuelta. ¿Cómo recuperas la sal seca sin arena?",
     "options": [
-      "1/3",
-      "1/4",
-      "1/8",
-      "1/16"
+      "Filter twice / Filtrar dos veces",
+      "Freeze first / Congelar primero",
+      "Filter, then evaporate / Filtrar y evaporar",
+      "Evaporate only / Solo evaporar"
     ],
     "key": 2,
     "why": {
-      "en": "Three half-lives pass, leaving (1/2)³ of the initial amount.",
-      "es": "Pasan tres semividas y queda (1/2)³ de la cantidad inicial."
+      "en": "Filter out the sand first. Then let the water evaporate from the salty liquid.",
+      "es": "Primero filtra la arena. Luego deja que se evapore el agua del líquido salado."
     }
   },
   "C3-2": {
-    "en": "In an ideal buffer, pKₐ = 5 and [A⁻]/[HA] = 10. What is the pH?",
-    "es": "En una disolución tampón ideal, pKₐ = 5 y [A⁻]/[HA] = 10. ¿Cuál es el pH?",
+    "en": "Glass A has 2 g of salt in 100 mL of water. B has 5 g in 300 mL. Which mixture has more salt per 100 mL of water?",
+    "es": "El vaso A tiene 2 g de sal en 100 mL de agua. El B tiene 5 g en 300 mL. ¿Cuál tiene más sal por cada 100 mL de agua?",
     "options": [
-      "6",
-      "4",
-      "5",
-      "10"
+      "A",
+      "B",
+      "Equal / Iguales",
+      "Unknown / No se sabe"
     ],
     "key": 0,
     "why": {
-      "en": "Henderson–Hasselbalch gives pH = 5 + log₁₀(10) = 6.",
-      "es": "La ecuación de Henderson–Hasselbalch da pH = 5 + log₁₀(10) = 6."
+      "en": "At A's ratio, 300 mL would need 6 g of salt. B has only 5 g.",
+      "es": "A la proporción de A, en 300 mL habría 6 g de sal. B solo tiene 5 g."
     }
   },
   "C3-3": {
-    "en": "At 300 K, ΔH° = 24 kJ/mol and ΔS° = 100 J/(mol·K). What is ΔG°?",
-    "es": "A 300 K, ΔH° = 24 kJ/mol y ΔS° = 100 J/(mol·K). ¿Cuánto vale ΔG°?",
+    "en": "One CO₂ molecule has one carbon and two oxygen atoms. How many oxygen atoms are in four CO₂ molecules?",
+    "es": "Una molécula de CO₂ tiene un átomo de carbono y dos de oxígeno. ¿Cuántos átomos de oxígeno hay en cuatro moléculas?",
     "options": [
-      "+54 kJ/mol",
-      "+6 kJ/mol",
-      "−54 kJ/mol",
-      "−6 kJ/mol"
+      "4",
+      "6",
+      "12",
+      "8"
     ],
     "key": 3,
     "why": {
-      "en": "TΔS° is 30 kJ/mol. Subtract it from ΔH°: 24 − 30 = −6.",
-      "es": "TΔS° vale 30 kJ/mol. Réstalo de ΔH°: 24 − 30 = −6."
+      "en": "Count only oxygen: four pairs make eight atoms.",
+      "es": "Cuenta solo el oxígeno. Cuatro parejas suman ocho átomos."
     }
   },
   "C3-4": {
-    "en": "For A ⇌ 2B, K = 9. At the same temperature, what is K for 4B ⇌ 2A?",
-    "es": "Para A ⇌ 2B, K = 9. A la misma temperatura, ¿cuánto vale K para 4B ⇌ 2A?",
+    "en": "A cold glass is dried and weighed. Drops form outside. No liquid leaves the glass. Why does it now weigh more?",
+    "es": "Secas y pesas un vaso frío. Aparecen gotas por fuera. No sale líquido del vaso. ¿Por qué ahora pesa más?",
     "options": [
-      "1/9",
-      "1/81",
-      "18",
-      "81"
+      "Cold adds mass / El frío añade masa",
+      "Water came from air / Llegó agua del aire",
+      "Glass expanded / El vidrio se expandió",
+      "Gravity grew / Aumentó la gravedad"
     ],
     "key": 1,
     "why": {
-      "en": "Reversing the reaction inverts K. Doubling the coefficients squares it.",
-      "es": "Invertir la reacción invierte K. Duplicar los coeficientes eleva esa constante al cuadrado."
+      "en": "The drops add water that was in the surrounding air.",
+      "es": "Las gotas añaden agua que antes estaba en el aire alrededor del vaso."
     }
   },
   "C3-5": {
-    "en": "A diatomic molecule has 8 bonding and 4 antibonding electrons. What is its bond order?",
-    "es": "Una molécula diatómica tiene 8 electrones enlazantes y 4 antienlazantes. ¿Cuál es su orden de enlace?",
+    "en": "A crystal grows in a covered jar of salt water. No water escapes. What happens to the amount of salt still dissolved?",
+    "es": "Crece un cristal de sal en un frasco cerrado de agua salada. No sale agua. ¿Qué pasa con la cantidad de sal aún disuelta?",
     "options": [
-      "2",
-      "4",
-      "6",
-      "12"
+      "It decreases / Disminuye",
+      "It increases / Aumenta",
+      "It stays the same / No cambia",
+      "It doubles / Se duplica"
     ],
     "key": 0,
     "why": {
-      "en": "Bond order is half the difference: (8 − 4)/2 = 2.",
-      "es": "El orden de enlace es la mitad de la diferencia: (8 − 4)/2 = 2."
+      "en": "Some dissolved salt joins the solid crystal. The total salt stays the same.",
+      "es": "Parte de la sal disuelta pasa al cristal. La cantidad total de sal se conserva."
+    }
+  },
+  "N1-1": {
+    "en": "Which part of a tree takes in most of its water from the soil?",
+    "es": "¿Qué parte del árbol absorbe la mayor parte del agua del suelo?",
+    "options": [
+      "Leaves / Hojas",
+      "Bark / Corteza",
+      "Flowers / Flores",
+      "Roots / Raíces"
+    ],
+    "key": 3,
+    "why": {
+      "en": "Tiny root hairs help take up water from the soil.",
+      "es": "Los pelos diminutos de las raíces ayudan a absorber el agua del suelo."
+    }
+  },
+  "N1-2": {
+    "en": "Which animal breathes with lungs and feeds its young milk?",
+    "es": "¿Qué animal respira con pulmones y alimenta a sus crías con leche?",
+    "options": [
+      "Trout / Trucha",
+      "Dolphin / Delfín",
+      "Frog / Rana",
+      "Penguin / Pingüino"
+    ],
+    "key": 1,
+    "why": {
+      "en": "Dolphins live in water but are mammals. They come up to breathe air.",
+      "es": "Los delfines viven en el agua, pero son mamíferos. Suben a respirar aire."
+    }
+  },
+  "N1-3": {
+    "en": "What makes day turn into night in Switzerland?",
+    "es": "¿Qué hace que en Suiza el día dé paso a la noche?",
+    "options": [
+      "Earth spins / La Tierra gira sobre sí misma",
+      "The Moon hides the Sun / La Luna tapa el Sol",
+      "Clouds / Las nubes",
+      "The Sun cools / El Sol se enfría"
+    ],
+    "key": 0,
+    "why": {
+      "en": "As Earth turns, Switzerland moves into the half facing away from the Sun.",
+      "es": "Al girar la Tierra, Suiza pasa a la mitad que queda de espaldas al Sol."
+    }
+  },
+  "N1-4": {
+    "en": "What do bees carry from flower to flower that helps seeds form?",
+    "es": "¿Qué llevan las abejas de una flor a otra que ayuda a formar semillas?",
+    "options": [
+      "Honey / Miel",
+      "Soil / Tierra",
+      "Pollen / Polen",
+      "Leaves / Hojas"
+    ],
+    "key": 2,
+    "why": {
+      "en": "Moving pollen between flowers helps many plants produce seeds.",
+      "es": "El transporte de polen entre flores ayuda a muchas plantas a producir semillas."
+    }
+  },
+  "N1-5": {
+    "en": "Which organ pumps blood to your working muscles?",
+    "es": "¿Qué órgano bombea sangre a los músculos cuando corres?",
+    "options": [
+      "Stomach / Estómago",
+      "Lungs / Pulmones",
+      "Liver / Hígado",
+      "Heart / Corazón"
+    ],
+    "key": 3,
+    "why": {
+      "en": "The heart pumps blood carrying oxygen to your muscles.",
+      "es": "El corazón bombea sangre que lleva oxígeno a los músculos."
+    }
+  },
+  "N2-1": {
+    "en": "Grass feeds rabbits. Rabbits feed foxes. If grass dies in a drought, which animal loses its food directly?",
+    "es": "La hierba alimenta a los conejos y estos a los zorros. Si se seca la hierba, ¿qué animal pierde directamente su alimento?",
+    "options": [
+      "Rabbits / Conejos",
+      "Foxes / Zorros",
+      "Both directly / Ambos directamente",
+      "Neither / Ninguno"
+    ],
+    "key": 0,
+    "why": {
+      "en": "Rabbits eat grass. Foxes may be affected later if there are fewer rabbits.",
+      "es": "Los conejos comen hierba. Los zorros pueden verse afectados después si hay menos conejos."
+    }
+  },
+  "N2-2": {
+    "en": "You run up stairs. Why do you breathe faster?",
+    "es": "Subes unas escaleras corriendo. ¿Por qué respiras más rápido?",
+    "options": [
+      "To digest food / Para digerir",
+      "To grow taller / Para crecer",
+      "To take in more oxygen / Para tomar más oxígeno",
+      "To stop your pulse / Para detener el pulso"
+    ],
+    "key": 2,
+    "why": {
+      "en": "Working muscles need more oxygen and release more carbon dioxide.",
+      "es": "Los músculos activos necesitan más oxígeno y liberan más dióxido de carbono."
+    }
+  },
+  "N2-3": {
+    "en": "Two similar plants get equal water. One is kept in the dark. What will it struggle to make?",
+    "es": "Dos plantas parecidas reciben la misma agua. Una queda a oscuras. ¿Qué le costará fabricar mediante la fotosíntesis?",
+    "options": [
+      "Soil / Tierra",
+      "Minerals / Minerales",
+      "Water / Agua",
+      "Sugars / Azúcares"
+    ],
+    "key": 3,
+    "why": {
+      "en": "Plants use light to make sugars from water and carbon dioxide.",
+      "es": "Las plantas usan luz para fabricar azúcares a partir del agua y el dióxido de carbono."
+    }
+  },
+  "N2-4": {
+    "en": "Why does a hare's white winter coat help it hide on snow?",
+    "es": "¿Por qué el pelaje blanco de invierno ayuda a una liebre a esconderse en la nieve?",
+    "options": [
+      "It makes less noise / Hace menos ruido",
+      "It blends in / Se confunde con el fondo",
+      "It runs faster / Corre más",
+      "It leaves no tracks / No deja huellas"
+    ],
+    "key": 1,
+    "why": {
+      "en": "Similar colours make the hare harder for predators to spot.",
+      "es": "Al tener un color parecido al fondo, a los depredadores les cuesta verla."
+    }
+  },
+  "N2-5": {
+    "en": "Rain falls high in the Alps. What pulls the water downhill towards a lake?",
+    "es": "Llueve en lo alto de los Alpes. ¿Qué hace que el agua baje por la ladera hacia un lago?",
+    "options": [
+      "Gravity / Gravedad",
+      "Moonlight / Luz lunar",
+      "Plant roots / Raíces",
+      "Evaporation / Evaporación"
+    ],
+    "key": 0,
+    "why": {
+      "en": "Gravity pulls water towards lower ground. Small streams join to form rivers.",
+      "es": "La gravedad lleva el agua hacia zonas más bajas. Los arroyos se unen y forman ríos."
+    }
+  },
+  "N3-1": {
+    "en": "You want to test whether light affects plant growth. What should differ between two otherwise identical groups?",
+    "es": "Quieres saber si la luz afecta al crecimiento de las plantas. ¿Qué debe cambiar entre dos grupos por lo demás iguales?",
+    "options": [
+      "Water only / Solo agua",
+      "Soil and light / Tierra y luz",
+      "Light only / Solo luz",
+      "Everything / Todo"
+    ],
+    "key": 2,
+    "why": {
+      "en": "Change one thing at a time so you can tell what caused the difference.",
+      "es": "Cambia una sola cosa cada vez para saber qué produjo la diferencia."
+    }
+  },
+  "N3-2": {
+    "en": "Owls eat mice. Mice eat seeds. If owls disappear and nothing else changes at first, what will probably happen?",
+    "es": "Los búhos comen ratones. Los ratones comen semillas. Si desaparecen los búhos y nada más cambia al principio, ¿qué es probable?",
+    "options": [
+      "Fewer mice / Menos ratones",
+      "More mice, fewer seeds / Más ratones y menos semillas",
+      "More seeds and mice / Más semillas y ratones",
+      "No mice / Ningún ratón"
+    ],
+    "key": 1,
+    "why": {
+      "en": "Fewer mice get eaten. More mice can then eat more seeds.",
+      "es": "Sobreviven más ratones. Al haber más ratones, pueden comer más semillas."
+    }
+  },
+  "N3-3": {
+    "en": "In the Alps, two slopes get equal snowfall. One receives more sunlight. Where will snow usually last longer?",
+    "es": "En los Alpes, dos laderas reciben la misma nieve. Una recibe más sol. Si todo lo demás es igual, ¿dónde durará más la nieve?",
+    "options": [
+      "Sunnier slope / Ladera soleada",
+      "Both equally / En ambas igual",
+      "Neither / En ninguna",
+      "Shadier slope / Ladera en sombra"
+    ],
+    "key": 3,
+    "why": {
+      "en": "Less sunlight usually means less energy to melt the snow.",
+      "es": "Con menos luz solar suele haber menos energía para derretir la nieve."
+    }
+  },
+  "N3-4": {
+    "en": "A tree grows much heavier over years. Where does most of the carbon in its wood come from?",
+    "es": "Un árbol aumenta mucho de masa al crecer. ¿De dónde viene la mayor parte del carbono de su madera?",
+    "options": [
+      "Carbon dioxide in air / CO₂ del aire",
+      "Soil grains / Granos de tierra",
+      "Rain / Lluvia",
+      "Sunlight / Luz solar"
+    ],
+    "key": 0,
+    "why": {
+      "en": "Leaves take in carbon dioxide. The tree uses its carbon to build wood.",
+      "es": "Las hojas captan dióxido de carbono. El árbol usa ese carbono para formar madera."
+    }
+  },
+  "N3-5": {
+    "en": "A full Moon is followed by a new Moon about 14 days later. About how long from one full Moon to the next?",
+    "es": "Unos 14 días después de la luna llena llega la luna nueva. ¿Cuánto tarda aproximadamente en volver la luna llena?",
+    "options": [
+      "7 days / 7 días",
+      "14 days / 14 días",
+      "29 days / 29 días",
+      "60 days / 60 días"
+    ],
+    "key": 2,
+    "why": {
+      "en": "Full to new is half a cycle. The full cycle lasts about 29 and a half days.",
+      "es": "De llena a nueva pasa medio ciclo. El ciclo completo dura unos 29 días y medio."
     }
   }
 };

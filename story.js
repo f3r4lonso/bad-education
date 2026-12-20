@@ -170,6 +170,11 @@ globalThis.Story = {
     "en": "Chemistry. Leave the equipment to me.",
     "es": "Química. Del instrumental me encargo yo."
   },
+  "Q.N": {
+    "voice": "S",
+    "en": "Natural Sciences. Observe before you answer.",
+    "es": "Ciencias Naturales. Observa antes de responder."
+  },
   "Q.OK": {
     "voice": "FX",
     "en": "[The lock clicks.]",
@@ -779,6 +784,11 @@ globalThis.Story = {
     "voice": "",
     "en": "Chemistry",
     "es": "Química"
+  },
+  "SUBJECT.N": {
+    "voice": "",
+    "en": "Natural Sciences",
+    "es": "Ciencias Naturales"
   },
   "ROUND": {
     "voice": "",

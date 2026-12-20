@@ -1,6 +1,6 @@
 # Bad Education · Dirección y reglas
 
-[Guion definitivo EN / ES](script.md) · [45 preguntas EN / ES](questions.md) · [Arte](art/overview.jpg)
+[Guion definitivo EN / ES](script.md) · [60 preguntas EN / ES](questions-age10.md) · [Arte](art/overview.jpg)
 
 Novela visual satírica de terror en pixel art 2D para escritorio y móvil. Andrin vuelve por
 su cuaderno antes del último autobús y encuentra una advertencia escrita por él mismo.
@@ -21,9 +21,9 @@ Andrin trata a Steiner de usted incluso cuando lo llama Rudolf; Steiner tutea a 
 1. Idioma → aviso → título → menú → pasillo (01) → aula (02) → reglas (03).
 2. Inicializar cinco corazones por personaje, cero aciertos y cero fallos. Cada pregunta
    tiene cuatro opciones. Una sola respuesta por turno, sin temporizador.
-3. Sortear la materia inicial en cada partida y rotar Matemáticas → Física → Química → Matemáticas.
-   Así las tres materias pueden aparecer en cualquiera de los niveles. Elegir sin repetir del nivel 1 en las preguntas
-   1–2, nivel 2 en 3–4 y nivel 3 en 5–9. Los IDs de materia son M, P y C en ambos idiomas.
+3. Sortear la materia inicial y rotar Matemáticas → Física → Química → Ciencias Naturales.
+   Elegir sin repetir del nivel 1 en las preguntas 1–2, nivel 2 en 3–4 y nivel 3 en 5–9.
+   Los IDs son M, P, C y N en ambos idiomas. Las partidas v1 conservan su banco y ciclo MPC.
 4. Acierto: restar un corazón a Steiner, incrementar aciertos y racha, emitir `Q.OK`
    y reproducir `A{aciertos}`. Fallo: restar un corazón a Andrin, incrementar fallos,
    poner la racha actual a cero, emitir `Q.NO`, reproducir `F{fallos}` y mostrar la
@@ -31,7 +31,7 @@ Andrin trata a Steiner de usted incluso cuando lo llama Rudolf; Steiner tutea a 
 5. Si ambos conservan vida, volver al aula. Los interludios ya están en A2, A4, F2 y F4.
    Las viñetas son independientes de la materia. Mientras nadie haya llegado a cinco,
    conservar los dos contadores aunque cambie la racha. Aclarar con la luz del aula que
-   termina cada viñeta; volver al retrato base antes de la siguiente pregunta.
+   termina cada viñeta; Steiner cambia de expresión tras dos y cuatro aciertos.
 6. A5 → V → resultados; F5 → D → resultados. Nunca reproducir ambos finales. Entre 5 y 9
    preguntas por partida. La derrota vuelve al inicio solo en la ficción. Al volver a jugar,
    reiniciar contadores y preguntas; conservar idioma y preferencias.

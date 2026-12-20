@@ -22,10 +22,12 @@ exportRows("Story", "script", (fields) => {
     en = fields.pop();
   return { voice: fields[0] || "", en, es };
 });
-exportRows("Questions", "questions", ([en, es, a, b, c, d, key, why, exp]) => ({
+const question = ([en, es, a, b, c, d, key, why, exp]) => ({
   en,
   es,
   options: [a, b, c, d],
   key: "ABCD".indexOf(key),
   why: { en: why, es: exp },
-}));
+});
+exportRows("LegacyQuestions", "questions", question);
+exportRows("Questions", "questions-age10", question);

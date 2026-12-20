@@ -30,18 +30,12 @@
   function loadGame() {
     const run = read("run");
     if (
-      run?.version !== 1 ||
-      !Array.isArray(run.deck) ||
-      run.deck.length !== 9 ||
-      new Set(run.deck).size !== 9 ||
-      !run.deck.every(
-        (k) => typeof k === "string" && Object.hasOwn(Questions, k),
-      ) ||
+      !Exam.validDeck(run?.version, run?.deck) ||
       !Array.isArray(run.moves) ||
       run.moves.length > 300
     )
       return null;
-    let s = { ...Exam.newGame(), deck: run.deck };
+    let s = { ...Exam.newGame(), version: run.version, deck: run.deck };
     for (const action of run.moves) {
       const after = Exam.step(s, action);
       if (after === s || after.phase === "result") return null;
@@ -67,27 +61,88 @@
     A3: [5, ref("hit-prof-03-pendulum")],
     A4: [6, ref("hit-prof-04-chemistry")],
     A5: [5, ref("hit-prof-05-reversal")],
-    F1: [2, img("ruler")],
+    F1: [2, img("impact")],
     F2: [3, img("book")],
     F3: [6, ref("hit-player-03-wall")],
-    F4: [1, "docs/art/reference/hit-player-04-shadow.jpeg"],
-    F5: [1, img("hit-player-05-blackout")],
+    F4: [3, "docs/art/reference/hit-player-04-shadow.jpeg"],
+    F5: [3, img("hit-player-05-blackout")],
   };
+  const shots = {
+    "01.03": "notebook",
+    "01.04": "pages",
+    "01.05": "pages",
+    "01.08": "door",
+    "02.01": "lock",
+    "02.08": "ruler",
+    "Q.OK": "lock",
+    "A2.01": "chair",
+    "A3.02": "sphere",
+    "A3.03": "sphere",
+    "A3.04": "sphere",
+    "A4.05": "goggles",
+    "A4.12": "pencil",
+    "A5.03": "pencil",
+    "A5.04": "chair",
+    "A5.15": "clock",
+    "F1.01": "hands",
+    "F1.03": "ruler",
+    "F1.04": "ruler",
+    "F1.05": "ruler",
+    "F2.01": "hands",
+    "F2.02": "pages",
+    "F3.02": "bulb",
+    "F3.05": "shadow",
+    "F4.01": "loom",
+    "F4.02": "loom",
+    "F4.05": "last",
+    "F4.06": "last",
+    "F5.01": "bulb",
+    "F5.02": "loom",
+    "D.01": "paper",
+    "D.02": "paper",
+    "D.03": "paper",
+    "D.04": "door",
+    "D.05": "door",
+    "D.06": "pages",
+    "D.07": "pages",
+    "D.08": "lock",
+    "V.02": "clock",
+    "V.03": "clock",
+    "V.07": "notebook",
+  };
+  const attitude = () =>
+    state.a >= 4 ? "steiner-cut5" : state.a >= 2 ? "steiner-cut2" : "watch0";
+  function foreground(id, src) {
+    if (id === "A1.02") return "point";
+    if (["F1.04", "F2.05", "F3.07", "F4.02", "F5.02", "D.03"].includes(id))
+      return (
+        "andrin-cut" +
+        { F1: 1, F2: 3, F3: 2, F4: 2, F5: 5, D: 5 }[id.split(".")[0]]
+      );
+    if (id === "01.09" || id === "D.09") return "watch0";
+    if (id === "01.02" || id === "01.07") return "andrin-cut0";
+    if (src !== ref("bg-classroom") || !id) return "";
+    if (Story[id].voice === "A") return "andrin-cut3";
+    if (id === "Q.NO") return "steiner-cut1";
+    if (id === "F3.01" || id === "F3.04") return "watch1";
+    return attitude();
+  }
   function background(id) {
+    if (shots[id]) return img(shots[id]);
     const [group, num] = id.split(".");
     if (group === "01" || (group === "D" && +num >= 7))
       return ref("bg-corridor");
     if (group === "V") return ref("end-win");
-    if (group === "F1") return img(+num === 1 ? "hands" : "ruler");
     if (reveals[group] && +num >= reveals[group][0]) return reveals[group][1];
     return ref("bg-classroom");
   }
-  function hud(name, n) {
+  function hud(name, n, lost = false) {
     return (
       `<div class="hud" aria-label="${t("LIFE", { name, n })}">${name}<div class="hearts">` +
       Array.from(
         { length: 5 },
-        (_, i) => `<img alt="" src="${img(i < n ? "full" : "empty")}">`,
+        (_, i) =>
+          `<img class="${lost && i === n ? "lost" : ""}" alt="" src="${img(i < n ? "full" : "empty")}">`,
       ).join("") +
       "</div></div>"
     );
@@ -125,20 +180,23 @@
     return `<div class="dialogue">${speaker ? portrait(id, voice) : ""}<div class="copy">
       ${speaker || mark ? `<strong>${speaker || mark}</strong>` : ""}<p>${t(id)}</p></div>${next()}</div>`;
   }
-  const option = (v) =>
-    pref.lang === "es"
+  const option = (value) => {
+    const v = value.split(" / ").at(pref.lang === "en" ? 0 : -1);
+    return pref.lang === "es"
       ? v.replace(/(\d)\.(\d)/g, "$1,$2").replace("%", " %")
       : v;
+  };
   function exam(s) {
     const reviewing = s.phase === "correction";
     const n = s.a + s.f - Number(reviewing),
       id = s.deck[n],
-      q = Questions[id];
+      q = Exam.bank(s.version)[id];
     const top = `<div class="bar" data-id="${id}"><strong>${t("SUBJECT." + id[0])}</strong>${t("ROUND", { n: n + 1 })}</div>`;
+    const board = `<div class="board"><img class="examiner ${attitude()}" src="${img(attitude())}" alt="Steiner">${top}<p>${q[pref.lang]}</p></div>`;
     if (reviewing)
-      return `${top}<p>${q[pref.lang]}</p><strong>${t("ANSWER", { answer: option(q.options[q.key]) })}</strong>
-       <div class="bar"><span>${q.why[pref.lang]}</span>${next()}</div>`;
-    return `${top}<p>${q[pref.lang]}</p><div class="answers">${q.options
+      return `${board}<div class="review"><div class="bar"><span>✗ ${option(q.options[s.choice])}</span><strong>✓ ${t("ANSWER", { answer: option(q.options[q.key]) })}</strong></div>
+       <div class="bar"><p>${q.why[pref.lang]}</p>${next()}</div></div>`;
+    return `${board}<div class="answers">${q.options
       .map(
         (v, i) =>
           `<button data-choice="${i}"><b>${"ABCD"[i]}</b>${option(v)}</button>`,
@@ -202,12 +260,15 @@
         );
     }
   }
+  let autoAdvance;
   function render() {
+    globalThis.clearTimeout(autoAdvance);
     document.documentElement.lang = pref.lang;
     const playing = screen === "play";
     const id = state?.line || "";
     const intro = /^0[12]\./.test(id);
     main.dataset.phase = playing ? state.phase : screen;
+    main.dataset.shot = playing ? id : "";
     main.className =
       id === "A5.08" && playing
         ? "detail"
@@ -223,6 +284,18 @@
         ? background(id)
         : title;
     if (scene.getAttribute("src") !== src) scene.src = src;
+    const actor = playing ? foreground(id, src) : "";
+    scene.parentElement.querySelectorAll(".actor").forEach((el) => el.remove());
+    if (actor)
+      scene.insertAdjacentHTML(
+        "afterend",
+        `<img class="actor ${actor}" src="${img(actor)}" alt="">`,
+      );
+    if (playing && ["RULES", "02.05", "02.06"].includes(id))
+      scene.insertAdjacentHTML(
+        "afterend",
+        '<div class="actor tally">♥ ♥ ♥ ♥ ♥<br>♥ ♥ ♥ ♥ ♥</div>',
+      );
     section.className = playing ? "" : "menu";
     nav.innerHTML = "";
     if (playing) {
@@ -231,7 +304,18 @@
         ? pause + button("skip", t("SKIP"))
         : /^[VD]\./.test(id)
           ? pause
-          : hud("Andrin", 5 - state.f) + pause + hud("Steiner", 5 - state.a);
+          : hud("Andrin", 5 - state.f, id === "Q.NO") +
+            pause +
+            hud("Steiner", 5 - state.a, id === "Q.OK");
+    }
+    if (playing && !pref.captions && Story[id]?.voice === "FX") {
+      const mark =
+        id === "Q.OK" ? t("CORRECT") : id === "Q.NO" ? t("INCORRECT") : "";
+      section.innerHTML = mark
+        ? `<div class="panel"><strong>${mark}</strong></div>`
+        : "";
+      autoAdvance = setTimeout(() => act("next"), id === "F5.04" ? 1700 : 1100);
+      return;
     }
     const content = playing ? (id ? dialogue(id) : exam(state)) : menu();
     section.innerHTML = `<div class="panel">${content}</div>`;
@@ -283,12 +367,12 @@
         if (!move(action)) return;
         if (state.phase === "result") screen = "result";
     }
-    Sound.configure(pref.music);
+    Sound.configure(pref.music, pref.sound);
     if (pref.sound && action === "start") Sound.playCue("start");
     if (screen !== "language") store("options", pref);
     if (screen === "result") store("run", null);
     if (screen === "play")
-      store("run", { version: 1, deck: state.deck, moves });
+      store("run", { version: state.version, deck: state.deck, moves });
     render();
   }
   function move(action) {
@@ -296,10 +380,7 @@
     if (after === state) return false;
     state = after;
     moves.push(action);
-    if (Story[state.line]?.voice === "FX") {
-      if (pref.sound) Sound.playCue(state.line);
-      if (!pref.captions) return move("next");
-    }
+    if (pref.sound) Sound.playCue(state.line || state.phase);
     return true;
   }
   main.addEventListener("click", (e) => {

@@ -2,7 +2,7 @@
 
 **Guion definitivo · English / Español**
 
-[Examen bilingüe](questions.md) · [Dirección y reglas](design.md) · [Lámina de arte](art/overview.jpg)
+[Examen bilingüe](questions-age10.md) · [Dirección y reglas](design.md) · [Lámina de arte](art/overview.jpg)
 
 Cada fila es una intervención. Las dos columnas son alternativas: mostrar solo el idioma elegido.
 Las acotaciones en cursiva son instrucciones de escena. **S** = Rudolf Steiner, **A** = Andrin,
@@ -64,7 +64,7 @@ Los puntos suspensivos marcan una pausa dentro de la misma intervención.
 
 ## 03 · The exam / El examen
 
-*Una sola vez, antes de la primera pregunta, mostrar `RULES`. Presentar la materia, el enunciado y las cuatro opciones del [banco](questions.md). Los tres comentarios siguientes se usan solo al debutar cada materia.*
+*Una sola vez, antes de la primera pregunta, mostrar `RULES`. Presentar la materia, el enunciado y las cuatro opciones del [banco](questions-age10.md). Cada comentario de materia se usa solo al debutar esa materia.*
 
 | ID | Voz | English | Español |
 |---|---|---|---|
@@ -72,6 +72,7 @@ Los puntos suspensivos marcan una pausa dentro de la misma intervención.
 | Q.M | S | Mathematics. Show your work. | Matemáticas. Quiero ver los cálculos. |
 | Q.P | S | Physics. Let's see how well you know the laws. | Física. Veamos qué tal conoces las leyes. |
 | Q.C | S | Chemistry. Leave the equipment to me. | Química. Del instrumental me encargo yo. |
+| Q.N | S | Natural Sciences. Observe before you answer. | Ciencias Naturales. Observa antes de responder. |
 | Q.OK | FX | [The lock clicks.] | [Clic en la cerradura.] |
 | Q.NO | FX | [A piece of chalk snaps.] | [Se parte una tiza.] |
 
@@ -295,6 +296,7 @@ Los puntos suspensivos marcan una pausa dentro de la misma intervención.
 | SUBJECT.M | Mathematics | Matemáticas |
 | SUBJECT.P | Physics | Física |
 | SUBJECT.C | Chemistry | Química |
+| SUBJECT.N | Natural Sciences | Ciencias Naturales |
 | ROUND | Question {n} | Pregunta {n} |
 | LIFE | {name}: {n}/5 hearts | {name}: {n}/5 corazones |
 | CORRECT | Correct | Correcto |
