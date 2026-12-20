@@ -3,6 +3,48 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const url = new URL("../index.html", import.meta.url).href;
+// ---- Figuras de tiza ----
+const figureIds = [
+  "M1-3",
+  "M3-3",
+  "M1-4",
+  "M3-1",
+  "M2-4",
+  "P2-3",
+  "P2-4",
+  "P3-2",
+  "P1-4",
+  "P3-1",
+  "C1-4",
+  "C3-3",
+  "N3-3",
+];
+test("Figures.for draws the listed questions and nothing else", async () => {
+  await import("../questions.js");
+  await import("../figures.js");
+  const { Figures, Questions } = globalThis;
+  for (const id of Object.keys(Questions)) {
+    const en = Figures.for(id, "en"),
+      es = Figures.for(id, "es");
+    if (!figureIds.includes(id)) {
+      assert.equal(en, null, id);
+      assert.equal(es, null, id);
+      continue;
+    }
+    for (const svg of [en, es]) {
+      assert.match(
+        svg,
+        /^<div class="figure"><svg viewBox="0 0 240 140" role="img" aria-label="[^"<>]{12,}"/,
+        id,
+      );
+      assert.ok(!/<text|<foreignObject/i.test(svg), `${id} has no text`);
+      assert.match(svg, /<\/svg><\/div>$/, id);
+    }
+    const label = (s) => s.match(/aria-label="([^"]+)"/)[1];
+    assert.notEqual(label(en), label(es), `${id} label is translated`);
+  }
+  assert.equal(Figures.for("nope"), null);
+});
 test("all questions and explanations fit both languages and viewports", async (t) => {
   const browser = await chromium.launch();
   t.after(() => browser.close());
@@ -22,8 +64,39 @@ test("all questions and explanations fit both languages and viewports", async (t
         localStorage.removeItem("be.run");
       }, lang);
       await page.reload();
-      const failures = await page.evaluate(() => {
+      const failures = await page.evaluate(({ ids, wide, lang }) => {
         const failures = [];
+        const box = (el) => el.getBoundingClientRect();
+        const overlap = (a, b) =>
+          a.left < b.right - 0.5 &&
+          b.left < a.right - 0.5 &&
+          a.top < b.bottom - 0.5 &&
+          b.top < a.bottom - 0.5;
+        // La figura: solo en las preguntas listadas, con etiqueta en el idioma
+        // actual, sin pisar texto ni botones, bajo el enunciado (360) o a su
+        // izquierda (1280).
+        const figureProblem = (id) => {
+          const fig = document.querySelector(".board .figure");
+          if (!ids.includes(id)) return fig ? "unexpected figure" : "";
+          if (!fig) return "missing figure";
+          const svg = fig.querySelector("svg");
+          if (svg?.getAttribute("aria-label") !== Figures.for(id, lang).match(/aria-label="([^"]+)"/)[1])
+            return "label";
+          const f = box(svg),
+            p = box(document.querySelector(".board p")),
+            board = box(document.querySelector(".board"));
+          if (f.width < 120 || f.height < 70) return "too small";
+          if (f.left < board.left || f.right > board.right || f.top < board.top || f.bottom > board.bottom)
+            return "outside board";
+          if (wide ? f.right > p.left : f.top < p.bottom) return "placement";
+          const others = [
+            ...document.querySelectorAll(
+              ".board p, .board .bar > *, .examiner, button, .review",
+            ),
+          ];
+          if (others.some((el) => overlap(f, box(el)))) return "overlap";
+          return "";
+        };
         const click = (id) =>
           document.querySelector(`[data-action="${id}"]`).click();
         const start = Exam.newGame;
@@ -50,6 +123,8 @@ test("all questions and explanations fit both languages and viewports", async (t
               )
             )
               failures.push([id, phase, document.documentElement.scrollHeight]);
+            const problem = figureProblem(id);
+            if (problem) failures.push([id, phase, problem]);
           };
           check("question");
           document.querySelectorAll("[data-choice]")[(q.key + 1) % 4].click();
@@ -59,13 +134,70 @@ test("all questions and explanations fit both languages and viewports", async (t
           click("menu");
         }
         return failures;
-      });
+      }, { ids: figureIds, wide: width > 760, lang });
       assert.deepEqual(
         failures,
         [],
         `${width} ${lang}: ${JSON.stringify(failures)}`,
       );
     }
+  }
+});
+test("chalk board: dusty filter, irregular shadow, real readable text", async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  for (const viewport of [
+    { width: 360, height: 640 },
+    { width: 1280, height: 720 },
+  ]) {
+    const page = await browser.newPage({ viewport });
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+    await page.goto(url);
+    await page.evaluate(() =>
+      localStorage.setItem(
+        "be.options",
+        JSON.stringify({ lang: "es", music: false, sound: false }),
+      ),
+    );
+    await page.reload();
+    const info = await page.evaluate(() => {
+      const start = Exam.newGame;
+      Exam.newGame = () => ({ ...start(), deck: ["P2-4"] });
+      for (const a of ["new", "start", "skip", "next", "next"])
+        document.querySelector(`[data-action="${a}"]`).click();
+      const board = document.querySelector(".board"),
+        p = board.querySelector("p");
+      const lum = (c) => {
+        const [r, g, b] = c
+          .match(/\d+(\.\d+)?/g)
+          .slice(0, 3)
+          .map((v) => {
+            v /= 255;
+            return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+          });
+        return 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      };
+      const filterId = (globalThis.getComputedStyle(p).filter.match(/#([\w-]+)/) || [])[1];
+      const filter = filterId && document.getElementById(filterId);
+      return {
+        shadows: globalThis.getComputedStyle(board).textShadow.split(/,(?![^(]*\))/).length,
+        turbulence: !!filter?.querySelector("feTurbulence"),
+        figureFilter: !!document.querySelector(".figure svg [filter]"),
+        // Píxel más claro medido en la pizarra: rgb(38,52,49); margen de seguridad.
+        contrast: (lum(globalThis.getComputedStyle(p).color) + 0.05) / (lum("rgb(44,60,56)") + 0.05),
+        size: parseFloat(globalThis.getComputedStyle(p).fontSize),
+        text: p.textContent.length > 20,
+      };
+    });
+    assert.ok(info.shadows >= 3, `text-shadow layers ${info.shadows}`);
+    assert.ok(info.turbulence, "chalk filter uses feTurbulence");
+    assert.ok(info.figureFilter, "figure strokes use the chalk filter");
+    assert.ok(info.contrast >= 4.5, `contrast ${info.contrast}`);
+    assert.ok(info.size >= 16, `font ${info.size}`);
+    assert.ok(info.text);
+    assert.deepEqual(errors, []);
   }
 });
 test("legacy saves keep original questions and three-subject rotation", async (t) => {

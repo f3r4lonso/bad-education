@@ -238,7 +238,7 @@
       id = s.deck[n],
       q = Exam.bank(s.version)[id];
     const top = `<div class="bar" data-id="${id}"><strong>${t("SUBJECT." + id[0])}</strong>${t("ROUND", { n: n + 1 })}${s.left != null && !reviewing ? clock() : ""}</div>`;
-    const board = `<div class="board"><img class="examiner ${attitude()}" src="${img(attitude())}" alt="Steiner">${top}<p>${q[pref.lang]}</p></div>`;
+    const board = `<div class="board"><img class="examiner ${attitude()}" src="${img(attitude())}" alt="Steiner">${top}<div class="prompt"><p>${q[pref.lang]}</p>${Figures.for(id, pref.lang) ?? ""}</div></div>`;
     if (reviewing)
       return `${board}<div class="review"><div class="bar"><span>✗ ${option(q.options[s.choice])}</span><strong>✓ ${t("ANSWER", { answer: option(q.options[q.key]) })}</strong></div>
        <div class="bar"><p>${q.why[pref.lang]}</p>${next()}</div></div>`;

@@ -6,6 +6,9 @@
   --paper: #fff1cf;
   --gold: #ffda8b;
   --ink: #171226;
+  /* Letra de tiza: fuentes manuscritas del sistema, sin descargas. */
+  --chalk: "Segoe Print", "Chalkboard SE", "Bradley Hand", "Comic Sans MS",
+    Georgia, serif;
 }
 body {
   margin: 0;
@@ -274,9 +277,7 @@ main:has(.board) section {
   margin-bottom: 2%;
   color: #fffcee;
   font:
-    600 clamp(17px, min(2.15vw, 3.8svh), 36px)/1.45 "Segoe Print",
-    Georgia,
-    serif;
+    600 clamp(17px, min(2.15vw, 3.8svh), 36px)/1.45 var(--chalk);
   background:
     linear-gradient(#12232099, #142527ba),
     url(assets/chalk.webp) center/cover;
@@ -285,7 +286,41 @@ main:has(.board) section {
   box-shadow:
     0 6px 12px #100908,
     inset 0 0 24px #020911ab;
-  text-shadow: 1px 1px #131c1c;
+  /* Tiza: halo desigual de polvo y una sombra oscura que mantiene el contraste. */
+  text-shadow:
+    0.6px 0.4px 0 #fffcee59,
+    -0.7px 0.2px 1px #e6f0dc47,
+    0.3px -0.6px 1.6px #fffcee38,
+    1px 1.5px 1px #0a1312d9;
+}
+/* Fuera del flujo: solo define los filtros #chalk-text y #chalk-line. */
+.chalk-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+.board p {
+  filter: url(#chalk-text);
+}
+/* Enunciado con figura: a la izquierda en escritorio, debajo en móvil. */
+.prompt {
+  display: flex;
+  align-items: center;
+  gap: 3%;
+}
+.prompt p {
+  flex: 1;
+}
+.figure {
+  order: -1;
+  flex: 0 0 34%;
+}
+.figure svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 240/140;
 }
 .board .bar {
   font: 600 max(16px, 0.82em) Georgia;
@@ -508,6 +543,20 @@ main[class*="shake-"] #scene {
   }
   .board p {
     margin: 8px 0;
+    font: 600 17px/1.4 var(--chalk);
+  }
+  .prompt {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .figure {
+    order: 0;
+    flex: none;
+  }
+  .figure svg {
+    width: 192px;
+    height: 112px;
+    margin: 0 auto 4px;
   }
   .answers button {
     font-size: 16px;
