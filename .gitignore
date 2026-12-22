@@ -6,3 +6,5 @@ node_modules/
 Thumbs.db
 .superpowers/
 
+# Originales del arte v3 (35 MB); solo en local
+docs/art/v3/raw/
