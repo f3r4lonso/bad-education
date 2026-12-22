@@ -99,13 +99,22 @@
   const img = (name) => `assets/${name}.webp`;
   const ref = (name) => `docs/art/reference/${name}.webp`;
   const title = "docs/art/reference/title-screen.jpeg";
+  // Arte v3: líneas con escena propia (docs/art/scenes.md). Ya traen personajes y luz.
+  const v3 = new Set(
+    (
+      "01.05 01.09 02.05 02.08 Q.OK Q.NO A1.03 A1.06 A2.02 A3.05 A3.06 A4.02 A4.06 " +
+      "A5.05 A5.12 A5.16 F1.02 F1.03 F2.02 F2.03 F3.02 F3.05 F3.09 F4.04 F4.05 F5.04 " +
+      "TO.01 TO.03 TO.04 D.02 D.06 D.09 V.01 V.03 V.05 V.06 V.07 V.09 V.10 CR.04"
+    ).split(" "),
+  );
+  const art = (id) =>
+    `docs/art/v3/${id.toLowerCase().replace(".", "-")}.webp`;
   const reveals = {
     A1: [3, img("hit-prof-01-wig")],
     A2: [2, img("hit-prof-02-chair")],
     A3: [5, ref("hit-prof-03-pendulum")],
     A4: [6, ref("hit-prof-04-chemistry")],
     A5: [5, ref("hit-prof-05-reversal")],
-    F1: [2, img("impact")],
     F2: [3, img("book")],
     F3: [6, ref("hit-player-03-wall")],
     F4: [3, "docs/art/reference/hit-player-04-shadow.jpeg"],
@@ -114,11 +123,8 @@
   const shots = {
     "01.03": "notebook",
     "01.04": "pages",
-    "01.05": "pages",
     "01.08": "door",
     "02.01": "lock",
-    "02.08": "ruler",
-    "Q.OK": "lock",
     "A2.01": "chair",
     "A3.02": "sphere",
     "A3.03": "sphere",
@@ -129,49 +135,40 @@
     "A5.04": "chair",
     "A5.15": "clock",
     "F1.01": "hands",
-    "F1.03": "ruler",
     "F1.04": "ruler",
     "F1.05": "ruler",
     "F2.01": "hands",
-    "F2.02": "pages",
-    "F3.02": "bulb",
-    "F3.05": "shadow",
     "F4.01": "loom",
     "F4.02": "loom",
-    "F4.05": "last",
     "F4.06": "last",
     "F5.01": "bulb",
     "F5.02": "loom",
     "D.01": "paper",
-    "D.02": "paper",
     "D.03": "paper",
     "D.04": "door",
     "D.05": "door",
-    "D.06": "pages",
     "D.07": "pages",
     "D.08": "lock",
     "V.02": "clock",
-    "V.03": "clock",
-    "V.07": "notebook",
   };
   const attitude = () =>
     state.a >= 4 ? "steiner-cut5" : state.a >= 2 ? "steiner-cut2" : "watch0";
   function foreground(id, src) {
+    if (v3.has(id)) return "";
     if (id === "A1.02") return "point";
     if (["F1.04", "F2.05", "F3.07", "F4.02", "F5.02", "D.03"].includes(id))
       return (
         "andrin-cut" +
         { F1: 1, F2: 3, F3: 2, F4: 2, F5: 5, D: 5 }[id.split(".")[0]]
       );
-    if (id === "01.09" || id === "D.09") return "watch0";
     if (id === "01.02" || id === "01.07") return "andrin-cut0";
     if (src !== ref("bg-classroom") || !id) return "";
     if (Story[id].voice === "A") return "andrin-cut3";
-    if (id === "Q.NO") return "steiner-cut1";
     if (id === "F3.01" || id === "F3.04") return "watch1";
     return attitude();
   }
   function background(id) {
+    if (v3.has(id)) return art(id);
     if (shots[id]) return img(shots[id]);
     const [group, num] = id.split(".");
     if (group === "01" || (group === "D" && +num >= 7))
@@ -179,6 +176,21 @@
     if (group === "V") return ref("end-win");
     if (reveals[group] && +num >= reveals[group][0]) return reveals[group][1];
     return ref("bg-classroom");
+  }
+  // Pide por adelantado la siguiente escena v3 para que no parpadee al entrar.
+  const ready = new Map();
+  function preload() {
+    if (!state) return;
+    const ids =
+      state.phase === "question"
+        ? ["Q.OK", "Q.NO"]
+        : [state.queue.find((id) => v3.has(id))];
+    for (const id of ids)
+      if (id && !ready.has(id)) {
+        const image = new globalThis.Image();
+        image.src = art(id);
+        ready.set(id, image);
+      }
   }
   function hud(name, n, lost = false) {
     return (
@@ -329,7 +341,7 @@
       id === "A5.08" && playing
         ? "detail"
         : screen === "result" ||
-            ["F5.04", "A5.04", "V.10", "F3.09", "F4.05", "F4.06"].includes(id)
+            ["A5.04", "F4.06"].includes(id)
           ? "dark"
           : "";
     // La cámara solo tiembla al entrar en el golpe; la clase se quita en
@@ -349,8 +361,11 @@
           screen === "pause" ||
           (screen === "options" && back === "pause")
         ? background(id)
-        : title;
+        : screen === "credits"
+          ? art("CR.04")
+          : title;
     if (scene.getAttribute("src") !== src) scene.src = src;
+    if (playing) preload();
     const actor = playing ? foreground(id, src) : "";
     scene.parentElement.querySelectorAll(".actor").forEach((el) => el.remove());
     if (actor)
@@ -358,7 +373,7 @@
         "afterend",
         `<img class="actor ${actor}" src="${img(actor)}" alt="">`,
       );
-    if (playing && ["RULES", "02.05", "02.06"].includes(id))
+    if (playing && ["RULES", "02.06"].includes(id))
       scene.insertAdjacentHTML(
         "afterend",
         '<div class="actor tally">♥ ♥ ♥ ♥ ♥<br>♥ ♥ ♥ ♥ ♥</div>',

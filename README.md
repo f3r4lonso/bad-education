@@ -15,7 +15,7 @@ Abre `index.html` en un navegador moderno. Conserva las carpetas juntas. Usa Tab
 
 Node 22.13+ and npm: `npm ci`, `npx playwright install chromium`, `npm run lint`, `npm test`.
 Run `npm run export` after changing the Markdown tables. `python tools/art.py` rebuilds the scene crops with Pillow.
-The images under `docs/art/reference` are used at runtime. Do not delete them.
+The images under `docs/art/reference` and `docs/art/v3` are used at runtime. Do not delete them.
 
 The [art overview](docs/art/overview.jpg) shows the 26 distinct source images.
 

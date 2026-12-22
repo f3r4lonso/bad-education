@@ -1,5 +1,6 @@
 import { createRequire } from "node:module";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 const { chromium } = createRequire(import.meta.url)("playwright");
 const url = new URL("../index.html", import.meta.url).href;
@@ -945,4 +946,99 @@ test("reload mid-second saves the exact spent time on unload", async (t) => {
   const v = await left(page);
   assert.ok(v <= 118 && v >= 116, `left ${v}`);
   assert.deepEqual(page.errors, []);
+});
+
+// ---- Arte v3 ----
+test("v3 art: every listed line shows its own scene, undimmed and without actors", async (t) => {
+  const md = await readFile(
+    new URL("../docs/art/scenes.md", import.meta.url),
+    "utf8",
+  );
+  const listed = [
+    ...md.matchAll(/^\| (\S+) \|.*`(docs\/art\/v3\/[a-z0-9-]+\.webp)`/gm),
+  ].map((m) => [m[1], m[2]]);
+  assert.equal(listed.length, 40);
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("console", (m) => m.type() === "error" && errors.push(m.text()));
+  page.on("requestfailed", (r) => errors.push(r.url()));
+  await page.goto(url);
+  await page.evaluate(() =>
+    localStorage.setItem(
+      "be.options",
+      JSON.stringify({ lang: "es", music: false, sound: false, motion: false }),
+    ),
+  );
+  await page.reload();
+  const seen = await page.evaluate(async () => {
+    const scene = document.querySelector("#scene");
+    const click = (id) =>
+      document.querySelector(`[data-action="${id}"]`).click();
+    const shot = async () => {
+      await scene.decode();
+      return {
+        src: scene.getAttribute("src"),
+        width: scene.naturalWidth,
+        filter: globalThis.getComputedStyle(scene).filter,
+        actors: document.querySelectorAll(".actor").length,
+      };
+    };
+    const seen = {};
+    click("credits");
+    seen["CR.04"] = await shot();
+    click("menu");
+    const lines = Object.keys(Story).filter((id) =>
+      /^(0[12]|Q|A\d|F\d|V|TO|D)\./.test(id),
+    );
+    const start = Exam.newGame;
+    Exam.newGame = () => ({
+      ...start(),
+      phase: "story",
+      line: lines[0],
+      queue: [...lines.slice(1), "result"],
+    });
+    click("new");
+    click("start");
+    for (const id of lines) {
+      if (document.querySelector("main").dataset.shot !== id)
+        throw Error("expected " + id);
+      seen[id] = await shot();
+      click("next");
+    }
+    return seen;
+  });
+  for (const [id, src] of listed)
+    assert.deepEqual(
+      seen[id],
+      { src, width: 1440, filter: "none", actors: 0 },
+      id,
+    );
+  // Las líneas sin escena propia conservan su arte.
+  const ids = listed.map(([id]) => id);
+  for (const [id, s] of Object.entries(seen))
+    if (!ids.includes(id)) assert.ok(!s.src.includes("/v3/"), id);
+  assert.equal(seen["02.06"].actors, 2); // Steiner y los corazones
+  assert.equal(seen["F1.04"].actors, 1);
+  assert.deepEqual(errors, []);
+});
+test("v3 art: the next scene is preloaded", async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const asked = [];
+  page.on("request", (r) => asked.push(r.url().split("/").pop()));
+  await page.goto(url);
+  for (const id of ["es", "new", "start"]) await act(page, id);
+  await page.waitForTimeout(200);
+  assert.ok(asked.includes("01-05.webp"));
+  assert.ok(!asked.includes("v-10.webp"), "no descarga todo de golpe");
+  await act(page, "skip");
+  await act(page, "next");
+  await act(page, "next");
+  assert.equal(await phase(page), "question");
+  await page.waitForTimeout(200);
+  assert.ok(asked.includes("q-ok.webp") && asked.includes("q-no.webp"));
 });
