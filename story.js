@@ -907,8 +907,8 @@ globalThis.Story = {
   },
   "CR.03": {
     "voice": "",
-    "en": "Inspired by a game idea from a student in Switzerland.",
-    "es": "Inspirado en la idea de un alumno de Suiza."
+    "en": "Original idea: Andrin, the boy who inspired the hero",
+    "es": "Idea original: Andrin, el niño que inspiró al protagonista"
   },
   "CR.04": {
     "voice": "",
@@ -919,5 +919,15 @@ globalThis.Story = {
     "voice": "",
     "en": "[A page turns.]",
     "es": "[Se pasa una página.]"
+  },
+  "CR.06": {
+    "voice": "",
+    "en": "Art: Fernando Alonso",
+    "es": "Arte: Fernando Alonso"
+  },
+  "CR.07": {
+    "voice": "",
+    "en": "Music: Cristian Ariel Villegas",
+    "es": "Música: Cristian Ariel Villegas"
   }
 };

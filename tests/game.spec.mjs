@@ -163,6 +163,7 @@ test("chalk board: dusty filter, irregular shadow, real readable text", async (t
       ),
     );
     await page.reload();
+    await page.evaluate(() => document.fonts.load("20px Chalk"));
     const info = await page.evaluate(() => {
       const start = Exam.newGame;
       Exam.newGame = () => ({ ...start(), deck: ["P2-4"] });
@@ -185,15 +186,19 @@ test("chalk board: dusty filter, irregular shadow, real readable text", async (t
       return {
         shadows: globalThis.getComputedStyle(board).textShadow.split(/,(?![^(]*\))/).length,
         turbulence: !!filter?.querySelector("feTurbulence"),
+        font: document.fonts.check("20px Chalk"),
+        title: globalThis.getComputedStyle(board.querySelector(".bar strong")).fontFamily,
         figureFilter: !!document.querySelector(".figure svg [filter]"),
-        // Píxel más claro medido en la pizarra: rgb(38,52,49); margen de seguridad.
-        contrast: (lum(globalThis.getComputedStyle(p).color) + 0.05) / (lum("rgb(44,60,56)") + 0.05),
+        // Píxel más claro medido en la pizarra: rgb(70,86,79); margen de seguridad.
+        contrast: (lum(globalThis.getComputedStyle(p).color) + 0.05) / (lum("rgb(74,90,83)") + 0.05),
         size: parseFloat(globalThis.getComputedStyle(p).fontSize),
         text: p.textContent.length > 20,
       };
     });
     assert.ok(info.shadows >= 3, `text-shadow layers ${info.shadows}`);
     assert.ok(info.turbulence, "chalk filter uses feTurbulence");
+    assert.ok(info.font, "chalk font is loaded");
+    assert.match(info.title, /^Chalk/, "the subject is written in chalk");
     assert.ok(info.figureFilter, "figure strokes use the chalk filter");
     assert.ok(info.contrast >= 4.5, `contrast ${info.contrast}`);
     assert.ok(info.size >= 16, `font ${info.size}`);
@@ -565,6 +570,8 @@ test("clock only runs on a visible question", async (t) => {
   const after = await left(page);
   assert.ok(after >= 108 && after <= 111, `left ${after}`);
   assert.match(await clock.innerText(), /1:5\d|1:4\d/);
+  // Reloj de bolsillo: la aguja avanza con el tiempo.
+  assert.ok(await clock.evaluate((e) => parseFloat(e.style.getPropertyValue("--turn")) >= 24));
   assert.deepEqual(page.errors, []);
 });
 test("tension is clamped, muted and off in dialogue", async (t) => {
@@ -957,7 +964,7 @@ test("v3 art: every listed line shows its own scene, undimmed and without actors
   const listed = [
     ...md.matchAll(/^\| (\S+) \|.*`(docs\/art\/v3\/[a-z0-9-]+\.webp)`/gm),
   ].map((m) => [m[1], m[2]]);
-  assert.equal(listed.length, 40);
+  assert.equal(listed.length, 49);
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });
@@ -1020,9 +1027,38 @@ test("v3 art: every listed line shows its own scene, undimmed and without actors
   const ids = listed.map(([id]) => id);
   for (const [id, s] of Object.entries(seen))
     if (!ids.includes(id)) assert.ok(!s.src.includes("/v3/"), id);
-  assert.equal(seen["02.06"].actors, 2); // Steiner y los corazones
+  assert.equal(seen["02.06"].src, "assets/hearts.webp");
+  assert.equal(seen["02.06"].actors, 0);
   assert.equal(seen["F1.04"].actors, 1);
   assert.deepEqual(errors, []);
+});
+test("portrait phones: the bar never covers the scene", async (t) => {
+  const browser = await chromium.launch();
+  t.after(() => browser.close());
+  const page = await browser.newPage({ viewport: { width: 360, height: 640 } });
+  await page.goto(url);
+  await page.evaluate(() =>
+    localStorage.setItem("be.options", JSON.stringify({ lang: "es" })),
+  );
+  await page.reload();
+  await page.click("[data-action=new]");
+  await page.click("[data-action=start]");
+  const gap = () =>
+    page.evaluate(() => {
+      const box = (q) => document.querySelector(q).getBoundingClientRect();
+      const bars = [...document.querySelectorAll("nav > *")].map(
+        (e) => e.getBoundingClientRect().bottom,
+      );
+      return bars.length ? box(".stage").top - Math.max(...bars) : null;
+    });
+  assert.ok((await gap()) >= 0, "introducción");
+  await page.click("[data-action=skip]");
+  for (let i = 0; i < 9 && !(await page.$("[data-choice]")); i++)
+    await page.click("[data-action=next]");
+  await page.click("[data-choice]");
+  await page.waitForSelector(".hud");
+  await page.waitForFunction(() => !document.querySelector(".board"));
+  assert.ok((await gap()) >= 0, "corazones");
 });
 test("v3 art: the next scene is preloaded", async (t) => {
   const browser = await chromium.launch();
@@ -1033,7 +1069,7 @@ test("v3 art: the next scene is preloaded", async (t) => {
   await page.goto(url);
   for (const id of ["es", "new", "start"]) await act(page, id);
   await page.waitForTimeout(200);
-  assert.ok(asked.includes("01-05.webp"));
+  assert.ok(asked.includes("01-04.webp"));
   assert.ok(!asked.includes("v-10.webp"), "no descarga todo de golpe");
   await act(page, "skip");
   await act(page, "next");
@@ -1041,4 +1077,79 @@ test("v3 art: the next scene is preloaded", async (t) => {
   assert.equal(await phase(page), "question");
   await page.waitForTimeout(200);
   assert.ok(asked.includes("q-ok.webp") && asked.includes("q-no.webp"));
+});
+
+// ---- Música ----
+test("each part of the story plays its own track, even on file://", async (t) => {
+  const browser = await chromium.launch({
+    args: ["--autoplay-policy=no-user-gesture-required"],
+  });
+  t.after(() => browser.close());
+  const page = await browser.newPage();
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  page.on("requestfailed", (r) => errors.push(r.url()));
+  await page.addInitScript(() => {
+    const Real = globalThis.Audio;
+    globalThis.__audio = [];
+    globalThis.Audio = class extends Real {
+      constructor(src) {
+        super(src);
+        globalThis.__audio.push(this);
+      }
+    };
+  });
+  await page.goto(url);
+  const playing = async (name) => {
+    await page.waitForFunction(
+      (name) => {
+        const on = globalThis.__audio.filter((a) => !a.paused);
+        return (
+          on.length === 1 &&
+          on[0].src.endsWith(`/${name}.mp3`) &&
+          on[0].currentTime > 0 &&
+          on[0].volume > 0.2
+        );
+      },
+      name,
+      { timeout: 9000 },
+    );
+  };
+  await act(page, "en");
+  await playing("empty-room");
+  await act(page, "new");
+  await act(page, "start");
+  await act(page, "skip");
+  await playing("tick-tock");
+  // Bucle: cerca del final entra otra vuelta de la misma pista.
+  await page.evaluate(() => {
+    const a = globalThis.__audio.find((a) => !a.paused);
+    a.currentTime = a.duration - 1.5;
+  });
+  await page.waitForTimeout(2600);
+  await playing("tick-tock");
+  for (let i = 0; i < 150; i++) {
+    const p = await phase(page);
+    if (p === "result") break;
+    if (p === "question") {
+      const key = await page.evaluate(
+        () => Questions[document.querySelector("[data-id]").dataset.id].key,
+      );
+      await page.locator("[data-choice]").nth(key).click();
+    } else await act(page, "next");
+  }
+  assert.ok(
+    await page.evaluate(() =>
+      globalThis.__audio.some((a) => a.src.endsWith("pixelated-panic.mp3")),
+    ),
+    "la última respuesta suena a pánico",
+  );
+  await playing("victory-fades");
+  assert.match(await page.locator("#scene").getAttribute("src"), /v-09/);
+  await act(page, "menu");
+  await playing("empty-room");
+  await act(page, "options");
+  await act(page, "music");
+  await page.waitForFunction(() => globalThis.__audio.every((a) => a.paused));
+  assert.deepEqual(errors, []);
 });

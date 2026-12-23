@@ -25,7 +25,10 @@ const files = [
   ...list("", (f) => f.endsWith(".js") && f !== "eslint.config.mjs"),
   ...list("assets", (f) => f.endsWith(".webp")),
   ...list("docs/art/reference", (f) => f.endsWith(".webp")),
-  "docs/art/reference/title-screen.jpeg",
+  "assets/fonts/chalk.woff2",
+  "assets/fonts/OFL.txt",
+  "assets/cover.jpg",
+  ...list("music", (f) => f.endsWith(".mp3")),
   "docs/art/reference/hit-player-04-shadow.jpeg",
   ...list("docs/art/v3", (f) => f.endsWith(".webp")),
 ];

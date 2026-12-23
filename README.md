@@ -28,3 +28,9 @@ The [art overview](docs/art/overview.jpg) shows the 26 distinct source images.
 ## Plan
 
 Standalone game with a planned integration into the TestGame arcade.
+
+## Art and music / Arte y música
+
+- `python tools/dark.py` rebuilds the cover, the logo and the close-ups from `docs/art/v3/` (Pillow, numpy, scipy).
+- Music in `music/`: *Empty Room Loop* (menu, corridor, defeat), *Tick-tock in the Dark* (exam), *Pixelated Panic* (last heart, last 30 seconds) and *Victory Fades* (victory ending). Music by Cristian Ariel Villegas, written for this game (made with Suno).
+- Art by Fernando Alonso. Original idea by Andrin.

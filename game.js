@@ -98,13 +98,14 @@
   const next = () => button("next", t("NEXT") + " ▸", true);
   const img = (name) => `assets/${name}.webp`;
   const ref = (name) => `docs/art/reference/${name}.webp`;
-  const title = "docs/art/reference/title-screen.jpeg";
+  const title = img("title");
   // Arte v3: líneas con escena propia (docs/art/scenes.md). Ya traen personajes y luz.
   const v3 = new Set(
     (
-      "01.05 01.09 02.05 02.08 Q.OK Q.NO A1.03 A1.06 A2.02 A3.05 A3.06 A4.02 A4.06 " +
-      "A5.05 A5.12 A5.16 F1.02 F1.03 F2.02 F2.03 F3.02 F3.05 F3.09 F4.04 F4.05 F5.04 " +
-      "TO.01 TO.03 TO.04 D.02 D.06 D.09 V.01 V.03 V.05 V.06 V.07 V.09 V.10 CR.04"
+      "01.04 01.05 01.09 02.05 02.08 Q.OK Q.NO A1.03 A1.06 A2.02 A3.05 A3.06 A4.02 A4.06 A4.12 " +
+      "A5.05 A5.12 A5.16 F1.02 F1.03 F2.02 F2.03 F2.04 F2.05 F3.02 F3.05 F3.09 F4.04 F4.05 F5.04 " +
+      "TO.01 TO.03 TO.04 D.01 D.02 D.03 D.04 D.05 D.06 D.07 D.09 " +
+      "V.01 V.03 V.05 V.06 V.07 V.09 V.10 CR.04"
     ).split(" "),
   );
   const art = (id) =>
@@ -122,7 +123,8 @@
   };
   const shots = {
     "01.03": "notebook",
-    "01.04": "pages",
+    "02.06": "hearts",
+    RULES: "hearts",
     "01.08": "door",
     "02.01": "lock",
     "A2.01": "chair",
@@ -130,7 +132,6 @@
     "A3.03": "sphere",
     "A3.04": "sphere",
     "A4.05": "goggles",
-    "A4.12": "pencil",
     "A5.03": "pencil",
     "A5.04": "chair",
     "A5.15": "clock",
@@ -143,11 +144,6 @@
     "F4.06": "last",
     "F5.01": "bulb",
     "F5.02": "loom",
-    "D.01": "paper",
-    "D.03": "paper",
-    "D.04": "door",
-    "D.05": "door",
-    "D.07": "pages",
     "D.08": "lock",
     "V.02": "clock",
   };
@@ -156,7 +152,7 @@
   function foreground(id, src) {
     if (v3.has(id)) return "";
     if (id === "A1.02") return "point";
-    if (["F1.04", "F2.05", "F3.07", "F4.02", "F5.02", "D.03"].includes(id))
+    if (["F1.04", "F3.07", "F4.02", "F5.02"].includes(id))
       return (
         "andrin-cut" +
         { F1: 1, F2: 3, F3: 2, F4: 2, F5: 5, D: 5 }[id.split(".")[0]]
@@ -239,9 +235,36 @@
   const secondsLeft = () => Math.ceil(Math.max(0, state.left - spent) / 1000);
   const clockText = (n) =>
     `${Math.floor(n / 60)}:${String(n % 60).padStart(2, "0")}`;
+  // Reloj de bolsillo: la aguja da una vuelta por partida y el último cuarto es rojo.
+  const turn = (n) => `${360 * (1 - (n * 1000) / Exam.CLOCK)}deg`;
+  const ticks = Array.from(
+    { length: 12 },
+    (_, i) =>
+      `<path d="M60 ${i % 3 ? 53 : 51}V58" transform="rotate(${i * 30} 60 92)"/>`,
+  ).join("");
   const clock = () => {
     const n = secondsLeft();
-    return `<span class="clock${n < 30 ? " low" : ""}" role="timer" aria-label="${t("CLOCK", { n })}">${clockText(n)}</span>`;
+    return `<span class="clock${n < 30 ? " low" : ""}" role="timer" aria-label="${t("CLOCK", { n })}" style="--turn:${turn(n)}">
+      <svg viewBox="0 0 120 142" aria-hidden="true">
+        <defs>
+          <linearGradient id="brass" x1="0" y1="0" x2="1" y2="1">
+            <stop stop-color="#f0d692"/><stop offset=".45" stop-color="#a8793a"/><stop offset="1" stop-color="#4d3017"/>
+          </linearGradient>
+          <radialGradient id="dial" cx=".42" cy=".36"><stop stop-color="#efe2bf"/><stop offset="1" stop-color="#b79d6c"/></radialGradient>
+        </defs>
+        <path d="M60 -4V20" stroke="#20140a" stroke-width="7"/>
+        <path d="M60 -4V20" stroke="#c89a52" stroke-width="4" stroke-dasharray="5 2.5"/>
+        <circle cx="60" cy="27" r="9" fill="none" stroke="#20140a" stroke-width="7"/>
+        <circle cx="60" cy="27" r="9" fill="none" stroke="#c89a52" stroke-width="3.5"/>
+        <rect x="52" y="34" width="16" height="13" rx="2" fill="url(#brass)" stroke="#20140a" stroke-width="2"/>
+        <circle cx="60" cy="92" r="47" fill="url(#brass)" stroke="#20140a" stroke-width="3"/>
+        <circle cx="60" cy="92" r="38.5" fill="url(#dial)" stroke="#3a2412" stroke-width="2.5"/>
+        <path d="M60 92H23A37 37 0 0 1 60 55Z" fill="#9c2a24" opacity=".42"/>
+        <g stroke="#2b1a10" stroke-width="2.2">${ticks}</g>
+        <path class="hand" d="M57.6 97L60 60L62.4 97Z" fill="#1b100b" stroke="#1b100b" stroke-linejoin="round"/>
+        <circle cx="60" cy="92" r="3.6" fill="#a8793a" stroke="#1b100b" stroke-width="1.5"/>
+        <path d="M33 74A33 33 0 0 1 56 60" fill="none" stroke="#fff" stroke-width="3" opacity=".4" stroke-linecap="round"/>
+      </svg><b>${clockText(n)}</b></span>`;
   };
   const option = (value) => {
     const v = value.split(" / ").at(pref.lang === "en" ? 0 : -1);
@@ -254,7 +277,7 @@
     const n = s.a + s.f - Number(reviewing),
       id = s.deck[n],
       q = Exam.bank(s.version)[id];
-    const top = `<div class="bar" data-id="${id}"><strong>${t("SUBJECT." + id[0])}</strong>${t("ROUND", { n: n + 1 })}${s.left != null && !reviewing ? clock() : ""}</div>`;
+    const top = `<div class="bar" data-id="${id}"><strong>${t("SUBJECT." + id[0])}</strong><span>${t("ROUND", { n: n + 1 })}</span></div>`;
     const board = `<div class="board"><img class="examiner ${attitude()}" src="${img(attitude())}" alt="Steiner">${top}<div class="prompt"><p>${q[pref.lang]}</p>${s.version === 1 ? "" : (Figures.for(id, pref.lang) ?? "")}</div></div>`;
     if (reviewing)
       return `${board}<div class="review"><div class="bar"><span>✗ ${option(q.options[s.choice])}</span><strong>✓ ${t("ANSWER", { answer: option(q.options[q.key]) })}</strong></div>
@@ -293,7 +316,7 @@
         );
       case "credits":
         return (
-          [1, 2, 3, 4, 5].map((i) => `<p>${t("CR.0" + i)}</p>`).join("") +
+          [1, 2, 3, 6, 7, 4, 5].map((i) => `<p>${t("CR.0" + i)}</p>`).join("") +
           button("menu", t("BACK"))
         );
       case "pause":
@@ -323,6 +346,25 @@
         );
     }
   }
+  // La partida sigue detrás de la pausa y de las opciones abiertas desde ella.
+  const inGame = () =>
+    screen === "play" ||
+    screen === "pause" ||
+    (screen === "options" && back === "pause");
+  function track() {
+    if (screen === "result")
+      return state.a === 5 ? "victory-fades" : "empty-room";
+    const id = state?.line || "";
+    if (!inGame() || /^(01|D)\./.test(id)) return "empty-room";
+    if (/^V\./.test(id)) return "victory-fades";
+    const late = state.phase === "question" && state.left - spent < 30000;
+    return state.f === 4 ||
+      state.a === 4 ||
+      /^(F5|TO)\./.test(id) ||
+      (state.left != null && late)
+      ? "pixelated-panic"
+      : "tick-tock";
+  }
   let autoAdvance;
   function render() {
     globalThis.clearTimeout(autoAdvance);
@@ -340,8 +382,7 @@
     main.className =
       id === "A5.08" && playing
         ? "detail"
-        : screen === "result" ||
-            ["A5.04", "F4.06"].includes(id)
+        : (screen === "result" && state.a < 5) || (playing && id === "A5.04")
           ? "dark"
           : "";
     // La cámara solo tiembla al entrar en el golpe; la clase se quita en
@@ -357,13 +398,21 @@
     }
     const src = playing
       ? background(id)
-      : screen === "result" ||
-          screen === "pause" ||
-          (screen === "options" && back === "pause")
-        ? background(id)
-        : screen === "credits"
-          ? art("CR.04")
-          : title;
+      : screen === "result"
+        ? art(state.a === 5 ? "V.09" : "D.09")
+        : inGame()
+          ? background(id)
+          : screen === "credits"
+            ? art("CR.04")
+            : title;
+    main.classList.toggle("cover", src === title);
+    // El final feliz es la única escena sin tinieblas.
+    main.classList.toggle(
+      "dawn",
+      (inGame() && /^V\./.test(id)) || (screen === "result" && state.a === 5),
+    );
+    main.dataset.motion = pref.motion ? "on" : "off";
+    main.style.setProperty("--fails", inGame() ? state.f : 0);
     if (scene.getAttribute("src") !== src) scene.src = src;
     if (playing) preload();
     const actor = playing ? foreground(id, src) : "";
@@ -372,11 +421,6 @@
       scene.insertAdjacentHTML(
         "afterend",
         `<img class="actor ${actor}" src="${img(actor)}" alt="">`,
-      );
-    if (playing && ["RULES", "02.06"].includes(id))
-      scene.insertAdjacentHTML(
-        "afterend",
-        '<div class="actor tally">♥ ♥ ♥ ♥ ♥<br>♥ ♥ ♥ ♥ ♥</div>',
       );
     section.className = playing ? "" : "menu";
     nav.innerHTML = "";
@@ -388,6 +432,9 @@
           ? pause
           : hud("Andrin", 5 - state.f, id === "Q.NO") +
             pause +
+            (!id && state.phase === "question" && state.left != null
+              ? clock()
+              : "") +
             hud("Steiner", 5 - state.a, id === "Q.OK");
     }
     if (playing && !pref.captions && Story[id]?.voice === "FX") {
@@ -422,21 +469,24 @@
       run.partial = Math.round(Math.min(spent, state.left));
     store("run", run);
   }
-  // Tensión musical: solo con reloj y pregunta a la vista; cualquier diálogo la baja a 0.
+  // Pista y tensión musical: solo con reloj y pregunta a la vista; cualquier diálogo la baja a 0.
   function tune() {
     const live =
       screen === "play" && state?.left != null && state.phase === "question";
-    Sound.setTension(
-      live && !state.line ? 1 - (state.left - spent) / Exam.CLOCK : 0,
-    );
+    const tension =
+      live && !state.line ? 1 - (state.left - spent) / Exam.CLOCK : 0;
+    Sound.setMusic(track());
+    Sound.setTension(tension);
+    main.style.setProperty("--tension", tension.toFixed(2));
   }
   function showClock() {
     tune();
-    const el = section.querySelector(".clock");
+    const el = nav.querySelector(".clock");
     if (!el || state?.left == null) return;
     const n = secondsLeft();
     main.dataset.left = n;
-    el.textContent = clockText(n);
+    el.querySelector("b").textContent = clockText(n);
+    el.style.setProperty("--turn", turn(n));
     el.setAttribute("aria-label", t("CLOCK", { n }));
     el.classList.toggle("low", n < 30);
   }

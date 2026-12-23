@@ -4,8 +4,6 @@ globalThis.Sound = (() => {
     effects,
     noise,
     musicOn,
-    timer,
-    beat = 0,
     tension = 0;
   function tone(
     hz,
@@ -29,54 +27,100 @@ globalThis.Sound = (() => {
     oscillator.start(t);
     oscillator.stop(t + duration);
   }
-  function bar() {
-    const note = [110, 130.81, 164.81, 103.83, 110, 146.83, 123.47, 82.41][
-      beat++ % 8
-    ];
-    tone(note, 3, 0.035, "sine", 0, note, music);
-    tone(note * 3, 2, 0.014, "triangle", 0.38, note * 3, music);
-    // Disonancia: un segundo de menor por encima de la nota, cada vez más fuerte.
-    if (tension > 0)
-      tone(
-        note * 1.0595,
-        3,
-        0.03 * tension,
-        "sine",
-        0.05,
-        note * 1.0595,
-        music,
-      );
-    if (tension >= 0.5) {
-      thump(0);
-      thump(0.2);
-    }
-  }
   // Latido de graves: seno corto pasado por un filtro paso bajo.
   function thump(delay) {
     const filter = context.createBiquadFilter();
     filter.type = "lowpass";
     filter.frequency.value = 140;
     filter.connect(music);
-    tone(62, 0.22, 0.09 * tension, "sine", delay, 38, filter);
+    tone(62, 0.22, 0.3 * tension, "sine", delay, 38, filter);
   }
-  const period = () => 1750 / (1 + 0.8 * tension);
-  // Compás autoprogramado: el periodo nuevo vale desde el siguiente compás.
-  function tick() {
-    bar();
-    timer = setTimeout(tick, period());
+  // ---- Música: pistas de music/ con fundido cruzado ----
+  // Elementos <audio> sueltos (sin fetch ni Web Audio) para que también suene en file://.
+  const LEVEL = 0.42,
+    FADE = 1800,
+    OVERLAP = 2.4;
+  const voices = [],
+    resumeAt = {};
+  let wanted, pump, last, nextBeat, duckTo = 1,
+    duckUntil = 0,
+    duck = 1;
+  function play(voice) {
+    voice.el.play()?.catch(() => {
+      // Sin gesto del jugador el navegador lo bloquea: se reintenta en `configure`.
+      const i = voices.indexOf(voice);
+      if (i >= 0 && !document.hidden) voices.splice(i, 1);
+    });
   }
-  function schedule() {
-    clearTimeout(timer);
-    timer = setTimeout(tick, period());
+  function begin(name, at = 0) {
+    const el = new globalThis.Audio(`music/${name}.mp3`);
+    el.volume = 0;
+    if (at) el.currentTime = at;
+    const voice = { el, name, level: 0, out: false };
+    voices.push(voice);
+    play(voice);
   }
-  // t en [0, 1]: 0 es la música base; 1, tempo x1,8 con latido.
+  function mix() {
+    if (!musicOn || !wanted || document.hidden || !globalThis.Audio) return;
+    if (!voices.some((v) => v.name === wanted && !v.out))
+      begin(wanted, resumeAt[wanted]);
+    if (!pump) {
+      last = globalThis.performance.now();
+      pump = setInterval(step, 50);
+    }
+  }
+  function step() {
+    const now = globalThis.performance.now(),
+      dt = now - last;
+    last = now;
+    duck += ((now < duckUntil ? duckTo : 1) - duck) * Math.min(1, dt / 130);
+    for (const v of [...voices]) {
+      if (v.name !== wanted || !musicOn) v.out = true;
+      // Bucle: la siguiente vuelta entra antes de que acabe esta. La victoria suena una vez.
+      else if (
+        !v.out &&
+        v.name !== "victory-fades" &&
+        v.el.duration - v.el.currentTime < OVERLAP
+      ) {
+        v.out = v.looped = true;
+        begin(v.name);
+      }
+      v.level = Math.min(1, Math.max(0, v.level + ((v.out ? -1 : 1) * dt) / FADE));
+      v.el.volume = Math.min(1, v.level * duck * LEVEL);
+      v.el.playbackRate = 1 + 0.08 * tension;
+      if (v.out && !v.level) {
+        v.el.pause();
+        resumeAt[v.name] =
+          v.looped || v.name === "victory-fades" ? 0 : v.el.currentTime;
+        voices.splice(voices.indexOf(v), 1);
+      }
+    }
+    // Latido cuando queda menos de la mitad del tiempo.
+    if (context && musicOn && tension >= 0.5 && !(now < nextBeat)) {
+      thump(0);
+      thump(0.2);
+      nextBeat = now + 1500 - 700 * tension;
+    }
+    if (!voices.length) {
+      clearInterval(pump);
+      pump = null;
+    }
+  }
+  function setMusic(name) {
+    wanted = name;
+    mix();
+  }
+  document.addEventListener("visibilitychange", () => {
+    for (const v of voices) document.hidden ? v.el.pause() : play(v);
+    mix();
+  });
+  // t en [0, 1]: 0 es la música base; a partir de 0,5 se suma el latido.
   function setTension(t) {
-    const next = Math.round(Math.min(1, Math.max(0, Number(t) || 0)) * 20) / 20;
-    if (next === tension) return;
-    tension = next;
-    // Sin reprogramar: el siguiente compás ya usa el periodo nuevo.
+    tension = Math.round(Math.min(1, Math.max(0, Number(t) || 0)) * 20) / 20;
   }
   function configure(enabled, sound) {
+    musicOn = enabled;
+    mix();
     if (!globalThis.AudioContext) return;
     if (!context) {
       context = new AudioContext();
@@ -91,19 +135,7 @@ globalThis.Sound = (() => {
     }
     if (context.state === "suspended") context.resume();
     effects.gain.value = sound ? 1 : 0;
-    if (musicOn !== enabled) {
-      musicOn = enabled;
-      music.gain.cancelScheduledValues(context.currentTime);
-      music.gain.setValueAtTime(enabled ? 1 : 0, context.currentTime);
-    }
-    if (enabled && !timer) {
-      bar();
-      schedule();
-    }
-    if (!enabled) {
-      clearTimeout(timer);
-      timer = null;
-    }
+    music.gain.value = enabled ? 1 : 0;
   }
   function rustle(hz, duration, volume, delay = 0) {
     const src = context.createBufferSource(),
@@ -208,13 +240,10 @@ globalThis.Sound = (() => {
   };
   function playCue(id) {
     if (!context || !Object.hasOwn(cues, id)) return;
-    if (musicOn) {
-      const t = context.currentTime;
-      music.gain.cancelScheduledValues(t);
-      music.gain.setTargetAtTime(id === "F4.04" ? 0 : 0.26, t, 0.02);
-      music.gain.setTargetAtTime(1, t + (id === "F4.04" ? 1.8 : 0.65), 0.23);
-    }
+    // La música se aparta para dejar oír el golpe.
+    duckTo = id === "F4.04" ? 0 : 0.26;
+    duckUntil = globalThis.performance.now() + (id === "F4.04" ? 1800 : 650);
     cues[id]();
   }
-  return { configure, playCue, setTension };
+  return { configure, playCue, setMusic, setTension };
 })();

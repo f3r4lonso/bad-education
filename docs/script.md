@@ -334,6 +334,8 @@ Los puntos suspensivos marcan una pausa dentro de la misma intervención.
 |---|---|---|
 | CR.01 | BAD EDUCATION | BAD EDUCATION |
 | CR.02 | A game by F3R4LONSO | Un juego de F3R4LONSO |
-| CR.03 | Inspired by a game idea from a student in Switzerland. | Inspirado en la idea de un alumno de Suiza. |
+| CR.03 | Original idea: Andrin, the boy who inspired the hero | Idea original: Andrin, el niño que inspiró al protagonista |
 | CR.04 | Andrin: “What if I get it right?” | Andrin: «¿Y si acierto?» |
 | CR.05 | [A page turns.] | [Se pasa una página.] |
+| CR.06 | Art: Fernando Alonso | Arte: Fernando Alonso |
+| CR.07 | Music: Cristian Ariel Villegas | Música: Cristian Ariel Villegas |
