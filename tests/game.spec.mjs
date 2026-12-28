@@ -964,7 +964,7 @@ test("v3 art: every listed line shows its own scene, undimmed and without actors
   const listed = [
     ...md.matchAll(/^\| (\S+) \|.*`(docs\/art\/v3\/[a-z0-9-]+\.webp)`/gm),
   ].map((m) => [m[1], m[2]]);
-  assert.equal(listed.length, 49);
+  assert.equal(listed.length, 50);
   const browser = await chromium.launch();
   t.after(() => browser.close());
   const page = await browser.newPage({ viewport: { width: 1280, height: 720 } });

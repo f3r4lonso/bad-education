@@ -41,6 +41,7 @@ Una imagen nueva por cada diálogo importante, sin recortes repetidos. Se empiez
 | A4.02 | Andrin, con las gafas de protección en la mano, observa el experimento de Steiner. | `docs/art/v3/a4-02.webp` | generada |
 | A4.06 | La reacción estalla: espuma verde sobre Steiner y el suelo; Andrin, con las gafas puestas. | `docs/art/v3/a4-06.webp` | generada |
 | A4.12 | Andrin deja el lápiz amarillo y levanta el rojo; Steiner, al fondo, cubierto de espuma verde. | `docs/art/v3/a4-12.webp` | generada |
+| A5.03 | Andrin, sentado en la mesa del profesor, le muestra a Steiner el examen corregido. | `docs/art/v3/a5-03.webp` | generada |
 | A5.05 | Andrin sentado en la silla del profesor, señalando el pupitre de enfrente donde Steiner se sienta. | `docs/art/v3/a5-05.webp` | generada |
 | A5.12 | Steiner, sentado en el pupitre, levanta la mano por primera vez; Andrin lo mira desde la tarima con la regla. | `docs/art/v3/a5-12.webp` | generada |
 | A5.16 | Andrin de pie ante la ventana al amanecer; reloj parado a las 8:17 y la campana sonando. | `docs/art/v3/a5-16.webp` | generada |
